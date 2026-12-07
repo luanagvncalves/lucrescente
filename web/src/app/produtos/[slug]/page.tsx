@@ -15,7 +15,6 @@ import { Pause } from "@/components/ui/motifs";
 import { ProductImage } from "@/components/ui/product-image";
 import { ProductFeedback } from "@/components/product/product-feedback";
 import { PurchasePanel } from "@/components/product/purchase-panel";
-import { AdaptiveProductLayout } from "@/components/product/adaptive-product-layout";
 import { RelatedCarousel } from "@/components/product/related-carousel";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductExtraInfo } from "@/components/product/product-extra-info";
@@ -115,18 +114,9 @@ export default async function ProductPage({ params, searchParams }: Params) {
         </Link>
       </nav>
 
-      {/*
-        The photograph keeps its 3:4 proportions and 80vh height ceiling.
-        Compare a photo-width purchase card with a full-width card using the
-        rendered content, so each product uses the space that actually fits.
-        On mobile the order remains photograph, purchase controls, details.
-      */}
-      <AdaptiveProductLayout>
-        {/* `min-w-0` because a grid item defaults to min-width:auto: the
-            gallery's scrolling thumbnail strip stretched this column to its
-            full content width, and the whole page with it. */}
-        <div className="product-gallery-column min-w-0">
-          <div data-product-gallery>
+      <div className="product-profile-layout mt-6">
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="min-w-0" data-product-gallery>
           {product.images.length > 1 ? (
             <ProductGallery key={product.slug} images={product.images} name={copy.name} locale={locale} />
           ) : (
@@ -136,23 +126,22 @@ export default async function ProductPage({ params, searchParams }: Params) {
           )}
 
           </div>
-          <div className="purchase-layout min-w-0">
-            <div className="purchase-card-slot min-w-0">
-              <PurchasePanel product={product} locale={locale} />
-            </div>
+          <div className="purchase-card-slot min-w-0 max-w-[60vh]">
+            <PurchasePanel product={product} locale={locale} />
+          </div>
+          <div className="min-w-0 max-w-[60vh]">
             <ProductFeedback slug={product.slug} name={copy.name} locale={locale} />
           </div>
         </div>
 
         {/* Product details, ingredients and description beside the gallery. */}
         <div className="product-details min-w-0" data-product-details>
-          <Label>{categoryName}</Label>
-          <h1 className="mt-3 text-h1 text-forest lowercase">{copy.name}</h1>
+          <h1 className="text-h1 text-forest lowercase">{copy.name}</h1>
 
-          <section className="mt-8" aria-labelledby="ingredientes-principais">
-            <Label>{t.products.mainIngredients}</Label>
+          <section className="mt-8" aria-labelledby="ingredientes-produto">
+            <h2 id="ingredientes-produto" className="label-brand text-moss">{t.products.ingredientsLabel}</h2>
             {shownIngredients.length ? (
-              <ul id="ingredientes-principais" className="mt-4 flex flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {shownIngredients.map((i) => (
                   <li key={i.slug}>
                     <Link
@@ -165,7 +154,7 @@ export default async function ProductPage({ params, searchParams }: Params) {
                 ))}
               </ul>
             ) : (
-              <p id="ingredientes-principais" className="mt-4 text-[0.95rem] text-ink/70">
+              <p className="mt-4 text-[0.95rem] text-ink/70">
                 {t.products.noIngredientsListed}
               </p>
             )}
@@ -215,10 +204,9 @@ export default async function ProductPage({ params, searchParams }: Params) {
             ) : null}
 
             {product.is_deodorant ? <p className="mt-5 text-[0.95rem] text-ink/80 measure">{t.products.deodorantFact}</p> : null}
-            {product.is_solid ? <p className="mt-5 text-[0.95rem] text-ink/80 measure">{t.products.solidNote}</p> : null}
           </div>
         </div>
-      </AdaptiveProductLayout>
+      </div>
 
       {/* the spiral now marks the end of the product itself, before the
           carousel of everything else, rather than splitting the photograph

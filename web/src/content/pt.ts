@@ -121,10 +121,9 @@ export const pt = {
     quantityPlaceholder: "quantos ambientadores queres?", // ui
     flavourHint: "laranja doce: aroma doce e cítrico. hortelã-pimenta: sensação fresca nos lábios.",
     deodorantFact: "aplica uma camada fina em pele limpa e seca: com o calor do corpo espalha-se melhor.",
-    solidNote: "produto sólido, sem água na fórmula. guarda-o num sítio seco entre utilizações para durar mais tempo.",
     recommendedFor: "aconselhado para",
     notRecommendedFor: "não aconselhado para",
-    mainIngredients: "ingredientes principais",
+    ingredientsLabel: "ingredientes",
     allergenNoteLabel: "atenção",
     noIngredientsListed:
       "a lista de ingredientes deste produto ainda não está publicada. fala connosco para saber mais.", // ui
