@@ -31,7 +31,7 @@ export type Testimonial = {
   translations?: Partial<Record<ProductLocale, string>>;
   product: string;
   productTranslations?: Partial<Record<ProductLocale, string>>;
-  stars?: number;
+  stars: number;
   productSlugs: readonly [string, ...string[]];
   month: number;
   year: number;
@@ -63,6 +63,7 @@ const collected: Testimonial[] = [
     translations: {"en":"It’s been a week since I first washed my hair with the solid shampoo and I can already see a difference :) My hair is less oily and I don’t need to wash it as often. It smells amazing too, and I think the shampoo will last me quite a while.","fr":"Ça fait une semaine que j’ai lavé mes cheveux pour la première fois avec le shampoing solide et je vois déjà la différence :) Mes cheveux sont moins gras et je n’ai pas besoin de les laver aussi souvent. Il sent aussi incroyablement bon et je pense qu’il va me durer longtemps."},
     product: "champô sólido para cabelos oleosos",
     productTranslations: {"en":"solid shampoo for oily hair","fr":"shampoing solide pour cheveux gras"},
+    stars: 5,
     year: 2025,
     month: 12,
   },
@@ -157,6 +158,7 @@ const collected: Testimonial[] = [
     translations: {"en":"My colleague loved the jar of cold sore balm... One had been taking days to heal, and suddenly, since yesterday, it’s much better.","fr":"Ma collègue a adoré le baume en pot pour les boutons de fièvre... Elle en avait un qui mettait des jours à cicatriser et, tout à coup, depuis hier, il va beaucoup mieux."},
     product: "hidratante labial em boião, para herpes",
     productTranslations: {"en":"cold sore lip balm in a jar","fr":"baume à lèvres en pot pour les boutons de fièvre"},
+    stars: 5,
     year: 2026,
     month: 1,
   },
@@ -168,6 +170,7 @@ const collected: Testimonial[] = [
     translations: {"en":"My skin feels really soft. The exfoliation is very gentle but it works, and it has a lovely scent too.","fr":"J’ai la peau toute douce. L’exfoliation est vraiment douce, mais efficace, et en plus, le savon sent bon."},
     product: "sabonete de rosto",
     productTranslations: {"en":"face soap","fr":"savon pour le visage"},
+    stars: 5,
     year: 2025,
     month: 7,
   },
@@ -179,6 +182,7 @@ const collected: Testimonial[] = [
     translations: {"en":"I’m obsessed. The shampoo is super gentle and I can easily lather up all my hair. My roots feel moisturised and healthy, shinier and cleaner overall!!","fr":"Je suis accro. Le shampoing est super doux et j’arrive facilement à faire mousser toute ma chevelure. Mes racines me semblent hydratées et en bonne santé, plus brillantes et globalement plus propres !!"},
     product: "champô sólido para cabelos normais",
     productTranslations: {"en":"solid shampoo for normal hair","fr":"shampoing solide pour cheveux normaux"},
+    stars: 5,
     year: 2025,
     month: 7,
   },
@@ -190,6 +194,7 @@ const collected: Testimonial[] = [
     translations: {"en":"I feel so light and my hair gets so soft when I use it. Using your products is addictive!!","fr":"Je me sens tellement légère et mes cheveux sont si doux quand je l’utilise. Vos produits rendent accro !!"},
     product: "máscara capilar",
     productTranslations: {"en":"hair mask","fr":"masque capillaire"},
+    stars: 5,
     year: 2025,
     month: 7,
   },
@@ -201,6 +206,7 @@ const collected: Testimonial[] = [
     translations: {"en":"I LOVED IT!! I love a good, authentic brand like yours. It really is an inspiration.","fr":"J’AI ADORÉ !! J’aime les marques authentiques comme la vôtre. C’est vraiment une source d’inspiration."},
     product: "máscara capilar",
     productTranslations: {"en":"hair mask","fr":"masque capillaire"},
+    stars: 5,
     year: 2025,
     month: 7,
   },
@@ -212,6 +218,7 @@ const collected: Testimonial[] = [
     translations: {"en":"I’m really enjoying the deodorant. It has a lovely scent and is easy to apply, even with my fingers.","fr":"J’aime beaucoup le déodorant. Il sent très bon et s’applique facilement, même avec les doigts."},
     product: "desodorizante tea-tree/erva-príncipe",
     productTranslations: {"en":"tea tree and lemongrass deodorant","fr":"déodorant à l’arbre à thé et à la citronnelle"},
+    stars: 5,
     year: 2025,
     month: 6,
   },
@@ -223,6 +230,7 @@ const collected: Testimonial[] = [
     translations: {"en":"I’m absolutely DELIGHTED and HOOKED!! It makes me want to use only natural products like this. It’s amazing. It leaves my hair really smooth and moisturised.","fr":"Je suis tout simplement RAVIE et ACCRO !! Ça me donne vraiment envie de n’utiliser que des produits naturels comme celui-ci. C’est incroyable. Il laisse les cheveux tout lisses et hydratés."},
     product: "máscara capilar",
     productTranslations: {"en":"hair mask","fr":"masque capillaire"},
+    stars: 5,
     year: 2025,
     month: 6,
   },

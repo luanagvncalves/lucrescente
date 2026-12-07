@@ -14,9 +14,9 @@ import { ProductContact } from "./product-contact";
 
 type Group = { id: number; sku: string; quantity: number; flavour: string; oils: [string, string] };
 const copy = {
-  pt: { hint: "escolhe a quantidade e as opções de cada grupo. adiciona outro grupo para combinar aromas diferentes no mesmo pedido.", group: "grupo", add: "adicionar outro grupo", remove: "remover grupo", oil: "óleo essencial", none: "sem óleo", total: "total", limit: "a quantidade total ultrapassa o stock disponível, incluindo o que já está no carrinho.", selection: "seleção atual", units: "unidades" },
-  en: { hint: "choose the quantity and options for each group. add another group to combine different scents in one order.", group: "group", add: "add another group", remove: "remove group", oil: "essential oil", none: "no oil", total: "total", limit: "the total quantity exceeds available stock, including items already in your cart.", selection: "current selection", units: "units" },
-  fr: { hint: "choisis la quantité et les options de chaque groupe. ajoute un groupe pour réunir plusieurs parfums dans une commande.", group: "groupe", add: "ajouter un groupe", remove: "supprimer le groupe", oil: "huile essentielle", none: "sans huile", total: "total", limit: "la quantité totale dépasse le stock disponible, y compris les articles du panier.", selection: "sélection actuelle", units: "unités" },
+  pt: { hint: "escolhe a quantidade e as opções de cada grupo, e adiciona outro grupo para combinar aromas diferentes no mesmo pedido.", group: "grupo", add: "adicionar outro grupo", remove: "remover grupo", oil: "óleo essencial", none: "sem óleo", total: "total", limit: "a quantidade total ultrapassa o stock disponível, incluindo o que já está no carrinho.", selection: "seleção atual", units: "unidades" },
+  en: { hint: "choose the quantity and options for each group, and add another group to combine different scents in one order.", group: "group", add: "add another group", remove: "remove group", oil: "essential oil", none: "no oil", total: "total", limit: "the total quantity exceeds available stock, including items already in your cart.", selection: "current selection", units: "units" },
+  fr: { hint: "choisis la quantité et les options de chaque groupe, et ajoute un groupe pour réunir plusieurs parfums dans une commande.", group: "groupe", add: "ajouter un groupe", remove: "supprimer le groupe", oil: "huile essentielle", none: "sans huile", total: "total", limit: "la quantité totale dépasse le stock disponible, y compris les articles du panier.", selection: "sélection actuelle", units: "unités" },
 };
 const actionClass = "min-h-[52px] w-full min-w-0 whitespace-normal !px-3 text-center !text-[0.9rem] leading-tight";
 
@@ -53,8 +53,8 @@ export function GroupedPurchasePanel({ product, locale = "pt" }: { product: Prod
     }
     cart.notify(`${name} · ${t.products.added}`);
   }
-  return <div className="card-brand product-purchase-panel p-5 sm:p-6" data-grouped-purchase>
-    <p className="mb-5 text-[0.9rem] leading-relaxed text-ink/75">{c.hint}</p>
+  return <div className="card-brand space-y-4 p-5 sm:p-6" data-grouped-purchase>
+    <p className="text-[0.9rem] leading-relaxed text-ink/75">{c.hint}</p>
     <div className="grid gap-3">
       {groups.map((g,index) => <section key={g.id} aria-label={`${c.group} ${index+1}`} className="min-w-0 rounded-2xl border border-moss/30 bg-paper/45 p-4">
         <div className="flex items-start gap-2">
@@ -65,7 +65,7 @@ export function GroupedPurchasePanel({ product, locale = "pt" }: { product: Prod
           {groups.length > 1 ? <button type="button" aria-label={`${c.remove} ${index+1}`} onClick={() => { setGroups(current => current.filter(row => row.id !== g.id)); if(activeId === g.id) setActiveId(null); }} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl text-moss hover:bg-forest/5">×</button> : null}
         </div>
         <div id={`${prefix}-${g.id}`} hidden={activeId !== g.id}>
-          <div className={`mt-4 grid gap-3 ${product.variants.length > 1 ? "sm:grid-cols-2" : ""}`}>
+          <div className={`mt-4 grid gap-3 ${product.variants.length > 1 ? "grid-cols-[minmax(0,1fr)_5.5rem]" : ""}`}>
             {product.variants.length > 1 ? <div><label htmlFor={`${prefix}-variant-${g.id}`} className="label-brand mb-2 block text-moss">{t.products.variant}</label><BrandSelect id={`${prefix}-variant-${g.id}`} value={g.sku} onChange={event => update(g.id,{sku:event.target.value})}>{product.variants.map(v => <option key={v.sku} value={v.sku}>{getVariantLabel(v.label,locale)}</option>)}</BrandSelect></div> : null}
             <div><label htmlFor={`${prefix}-quantity-${g.id}`} className="label-brand mb-2 block text-moss">{t.products.quantity}</label><input id={`${prefix}-quantity-${g.id}`} type="number" min={1} max={50} value={g.quantity} onChange={event => update(g.id,{quantity:Math.max(1,Math.min(50,Math.trunc(Number(event.target.value)) || 1))})} className="h-12 w-full rounded-2xl border border-moss/40 bg-paper px-3 text-forest focus-visible:outline-violet" /></div>
           </div>
@@ -80,13 +80,15 @@ export function GroupedPurchasePanel({ product, locale = "pt" }: { product: Prod
         </div>
       </section>)}
     </div>
-    <button type="button" onClick={addGroup} className="mt-3 min-h-11 w-full rounded-2xl border border-dashed border-moss/45 px-4 py-3 text-sm text-forest">+ {c.add}</button>
-    <div className="my-5 border-t border-moss/25 pt-4" aria-live="polite">
-      <p className="text-sm text-moss">{c.total} · {total} {c.units}</p>
+    <button type="button" onClick={addGroup} className="min-h-11 w-full rounded-2xl border border-dashed border-moss/45 px-4 py-3 text-sm text-forest">+ {c.add}</button>
+    <div className="border-t border-moss/25 pt-3" aria-live="polite">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="text-sm text-moss">{c.total} · {total} {c.units}</p>
+        <p className="font-display text-[1.75rem] leading-tight text-forest">{priced ? formatPrice(price) : t.products.onRequest}</p>
+      </div>
       <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-forest" aria-label={c.selection}>{summary}</p>
-      <p className="mt-3 font-display text-[1.75rem] text-forest">{priced ? formatPrice(price) : t.products.onRequest}</p>
     </div>
-    {exceedsStock ? <p role="alert" className="mb-4 text-sm text-clay">{c.limit}</p> : null}
+    {exceedsStock ? <p role="alert" className="text-sm text-clay">{c.limit}</p> : null}
     <div className="grid grid-cols-2 gap-3" data-product-actions>
       {available ? <Button size="lg" className={actionClass} onClick={add} disabled={!cart.hydrated || exceedsStock}>{t.products.addToCart}</Button> : <AnchorButton href={`${t.brand.whatsapp}?text=${encodeURIComponent(t.products.orderMessage(name)+"\n"+summary)}`} target="_blank" rel="noreferrer" size="lg" className={actionClass}>{t.products.talkToUs}</AnchorButton>}
       <ProductContact productName={name} orderDetails={summary} locale={locale} className={actionClass} />

@@ -606,7 +606,7 @@ body:has(main > [data-home-hero]) > footer {
 .product-purchase-panel {
   display: grid;
   align-items: start;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 .product-purchase-panel > :not(.purchase-footer) {
   min-width: 0;
@@ -626,14 +626,11 @@ body:has(main > [data-home-hero]) > footer {
   min-width: 0;
 }
 @container purchase (min-width: 42rem) {
-  .product-purchase-panel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .purchase-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
   }
   .purchase-footer > * {
     margin-block: 0;
@@ -647,10 +644,6 @@ body:has(main > [data-home-hero]) > footer {
   }
   .freshener-oils {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .freshener-purchase-panel > [data-product-actions] {
-    max-width: 32rem;
-    margin-left: auto;
   }
 }
 @container purchase (min-width: 58rem) {

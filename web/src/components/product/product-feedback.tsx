@@ -13,6 +13,7 @@ export function ProductFeedback({ slug, name, locale }: { slug: string; name: st
     const date = getTestimonialDate(item, locale);
     return (
       <figure key={item.id} className="space-y-2 break-words">
+        <p role="img" aria-label={`${item.stars}/5`} className="tracking-wide text-clay">{"★".repeat(item.stars)}<span className="opacity-35">{"★".repeat(5 - item.stars)}</span></p>
         <blockquote className="whitespace-pre-line text-[0.95rem] leading-relaxed text-ink/85">
           {item.verbatim === false ? quote : `“${quote}”`}
         </blockquote>

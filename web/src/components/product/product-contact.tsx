@@ -19,6 +19,7 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
     hp_website: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [rating, setRating] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -41,11 +42,13 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
           message: [orderDetails, formData.message].filter(Boolean).join("\n\n"),
           productName,
           purpose,
+          ...(feedback && rating ? { rating } : {}),
         }),
       });
 
       if (response.ok) {
         setSubmitted(true);
+        setRating(0);
         setFormData({ name: "", email: "", message: "", hp_website: "" });
         setTimeout(() => setSubmitted(false), 5000);
       } else {
@@ -89,7 +92,7 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
                 <div role="alert" className="rounded-lg bg-red-50 border border-red-200 p-4">
                   <p className="text-red-800 text-sm">
                     {feedback?.error ?? t.productInfo.contactError}{" "}
-                    <a href={feedback ? `${t.brand.whatsapp}?text=${encodeURIComponent("Feedback · " + productName + "\n\n" + formData.message)}` : `mailto:${t.brand.email}`} className="underline underline-offset-2">
+                    <a href={feedback ? `${t.brand.whatsapp}?text=${encodeURIComponent([`Feedback · ${productName}`, rating ? `${feedback.rating}: ${rating}/5` : "", formData.message].filter(Boolean).join("\n\n"))}` : `mailto:${t.brand.email}`} className="underline underline-offset-2">
                       {feedback?.whatsapp ?? t.brand.email}
                     </a>
                   </p>
@@ -146,6 +149,30 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
                   placeholder={t.productInfo.contactEmailPlaceholder}
                 />
               </div>
+
+              {feedback ? (
+                <fieldset>
+                  <legend className="mb-2 text-sm font-medium text-forest">{feedback.rating}</legend>
+                  <div className="flex flex-wrap gap-1">
+                    {[1, 2, 3, 4, 5].map((value) => (
+                      <label key={value} className="cursor-pointer rounded-lg has-[:focus-visible]:outline has-[:focus-visible]:outline-violet">
+                        <input
+                          className="sr-only"
+                          type="radio"
+                          name={`${id}-rating`}
+                          value={value}
+                          checked={rating === value}
+                          onChange={() => setRating(value)}
+                          aria-label={`${value} / 5`}
+                        />
+                        <span aria-hidden="true" className={`grid size-11 place-items-center text-2xl ${rating >= value ? "text-clay" : "text-moss/55"}`}>
+                          {rating >= value ? "★" : "☆"}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : null}
 
               <div>
                 <label htmlFor={`${id}-message`} className="block text-sm font-medium text-forest mb-2">

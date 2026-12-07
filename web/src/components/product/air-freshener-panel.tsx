@@ -39,8 +39,8 @@ export function AirFreshenerPanel({ product, locale = "pt" }: { product: Product
   }
   cart.notify(`${name} · ${t.products.added}`);
  }
- return <div className="card-brand freshener-purchase-panel p-5 sm:p-6" data-freshener-builder>
-  <p className="mb-5 text-[0.9rem] leading-relaxed text-ink/75">{c.hint}</p>
+ return <div className="card-brand freshener-purchase-panel space-y-4 p-5 sm:p-6" data-freshener-builder>
+  <p className="text-[0.9rem] leading-relaxed text-ink/75">{c.hint}</p>
   <div className="freshener-groups grid items-start gap-3">
    {groups.map((g,index)=><section key={g.id} aria-label={`${c.group} ${index+1}`} className="rounded-2xl border border-moss/30 bg-paper/45 p-4">
     <div className="flex items-start gap-2">
@@ -63,10 +63,10 @@ export function AirFreshenerPanel({ product, locale = "pt" }: { product: Product
     </div>
    </section>)}
   </div>
-  {groups.length<12?<button type="button" onClick={addGroup} className="mt-3 min-h-11 w-full rounded-2xl border border-dashed border-moss/45 px-4 py-3 font-ui text-[0.9rem] text-forest transition-colors hover:bg-forest/5">+ {c.add}</button>:null}
-  <div className="my-5 border-t border-moss/25 pt-4" aria-live="polite"><div className="flex items-baseline justify-between gap-3"><span className="text-sm text-moss">{c.total} · {total} {c.units}</span>{unitPriceCents!==null?<span className="font-display text-[1.7rem] text-forest">{formatPrice(unitPriceCents*total)}</span>:null}</div></div>
-  <p className="mb-4 text-[0.88rem] font-medium leading-relaxed text-forest">{c.bulkPrice}</p>
-  {avail.kind!=="available"?<p className="mb-4 text-[0.88rem] leading-relaxed text-ink/75">{c.request}</p>:total>avail.stock?<p role="alert" className="mb-4 text-sm text-clay">{c.limit}</p>:null}
+  {groups.length<12?<button type="button" onClick={addGroup} className="min-h-11 w-full rounded-2xl border border-dashed border-moss/45 px-4 py-3 font-ui text-[0.9rem] text-forest transition-colors hover:bg-forest/5">+ {c.add}</button>:null}
+  <div className="border-t border-moss/25 pt-3" aria-live="polite"><div className="flex items-baseline justify-between gap-3"><span className="text-sm text-moss">{c.total} · {total} {c.units}</span>{unitPriceCents!==null?<span className="font-display text-[1.7rem] text-forest">{formatPrice(unitPriceCents*total)}</span>:null}</div></div>
+  <p className="text-[0.88rem] font-medium leading-relaxed text-forest">{c.bulkPrice}</p>
+  {avail.kind!=="available"?<p className="text-[0.88rem] leading-relaxed text-ink/75">{c.request}</p>:total>avail.stock?<p role="alert" className="text-sm text-clay">{c.limit}</p>:null}
   <div className="grid grid-cols-2 gap-3" data-product-actions>
    {avail.kind==="available"?<Button size="lg" className={actionClass} disabled={!cart.hydrated || total>avail.stock} onClick={add}>{t.products.addToCart}</Button>:<AnchorButton href={`${t.brand.whatsapp}?text=${encodeURIComponent(t.products.orderMessage(name)+"\n"+summary)}`} target="_blank" rel="noreferrer" size="lg" className={actionClass}>{t.products.talkToUs}</AnchorButton>}
    <ProductContact productName={name} orderDetails={summary} locale={locale} className={actionClass} />

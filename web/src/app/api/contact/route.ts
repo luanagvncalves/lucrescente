@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
   const email = clean(body.email, MAX.email);
   const message = clean(body.message, MAX.message);
   const feedback = body.purpose === "feedback";
+  const rating = feedback ? body.rating : undefined;
   const productName = clean(body.productName, MAX.productName);
 
   // Honeypot: no real visitor can reach this field, so anything in it is a bot.
@@ -75,6 +76,10 @@ export async function POST(request: NextRequest) {
   }
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "email inválido" }, { status: 400 });
+  }
+
+  if (rating !== undefined && (typeof rating !== "number" || !Number.isInteger(rating) || rating < 1 || rating > 5)) {
+    return NextResponse.json({ error: "avaliação inválida" }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -103,6 +108,7 @@ export async function POST(request: NextRequest) {
     `nome: ${name}`,
     `email: ${email}`,
     productName ? `produto: ${productName}` : null,
+    typeof rating === "number" ? `avaliação: ${rating}/5` : null,
     "",
     "mensagem:",
     message,

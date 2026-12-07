@@ -25,7 +25,7 @@ function TestimonialCard({ item, locale, showProduct }: { item: Testimonial; loc
 
   return (
     <figure className="card-brand flex flex-col gap-3 p-5">
-      {stars ? <p role="img" aria-label={`${stars}/5`} className="tracking-wide text-clay">{"★".repeat(stars)}</p> : null}
+      {stars ? <p role="img" aria-label={`${stars}/5`} className="tracking-wide text-clay">{"★".repeat(stars)}<span className="opacity-35">{"★".repeat(5 - stars)}</span></p> : null}
       <blockquote className="whitespace-pre-line font-display text-[1.1rem] leading-snug text-forest">
         {item.verbatim === false ? copy.quote : `“${copy.quote}”`}
       </blockquote>
