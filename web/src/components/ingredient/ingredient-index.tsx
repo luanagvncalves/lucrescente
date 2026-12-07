@@ -125,7 +125,7 @@ export function IngredientIndex({ items, locale }: { items: IngredientListItem[]
                     {/* no `lowercase` here: the name arrives brand-cased, which keeps the E of vitamina E */}
                     <h3 data-wrap-heading className="mt-3 font-display text-[1.4rem] leading-tight text-forest whitespace-normal break-words">{i.name}</h3>
                     {i.scientific_name ? <p className="mt-1 text-[0.88rem] italic text-ink/70">{i.scientific_name.trim().replace(/[.]+$/, "")}</p> : null}
-                    <p className="mt-4 line-clamp-3 text-[0.9rem] leading-relaxed text-ink/80">{i.origin}</p>
+                    {i.origin ? <p className="mt-4 line-clamp-3 text-[0.9rem] leading-relaxed text-ink/80">{i.origin}</p> : null}
                     <span className="mt-auto pt-4 font-ui text-[0.88rem] font-medium text-moss">{t.home.cardLink}</span>
                   </Link>
                 </li>
