@@ -1,7 +1,7 @@
 import type { ProductLocale } from "./product-locales";
 
 /**
- * Ingredient-driven caution notes: shown under "ingredientes principais" when
+ * Ingredient-driven caution notes: shown below the product’s ingredient list when
  * a product contains an ingredient with well-documented irritation/allergy
  * potential. This is a disclosure/caution, not a treatment claim — the
  * opposite direction from the medical-claim risk flagged elsewhere
@@ -15,11 +15,6 @@ const GENERIC_ESSENTIAL_OIL_NOTE: Record<ProductLocale, string> = {
 
 /** Specific ingredient-slug callouts, beyond the generic essential-oil note. */
 const INGREDIENT_NOTES: Record<string, Record<ProductLocale, string>> = {
-  "alcool-96": {
-    pt: "contém álcool a 96%: é inflamável, por isso guarda-o longe de chamas, e evita o contacto com os olhos e com pele ferida ou muito sensível, onde pode ressecar ou arder.",
-    en: "contains 96% alcohol: it is flammable, so keep it away from flame, and avoid contact with the eyes and with broken or very sensitive skin, where it can dry or sting.",
-    fr: "contient de l'alcool à 96 % : il est inflammable, gardez-le donc à l'écart des flammes, et évitez le contact avec les yeux et avec une peau lésée ou très sensible, où il peut dessécher ou picoter.",
-  },
   "bicarbonato-de-sodio": {
     pt: "contém bicarbonato de sódio, que nalgumas peles pode causar irritação na zona das axilas, especialmente depois de depilação recente.",
     en: "contains sodium bicarbonate, which on some skin can cause irritation around the underarms, especially shortly after hair removal.",
@@ -46,9 +41,9 @@ const INGREDIENT_NOTES: Record<string, Record<ProductLocale, string>> = {
     fr: "contient de l'huile essentielle de camphre : ne l'appliquez pas sur les bébés et les jeunes enfants, ni près du nez et des yeux, et évitez-la pendant la grossesse et l'allaitement.",
   },
   "oleo-vegetal-de-amendoas-doces": {
-    pt: "contém óleo de amêndoas doces: se tens alergia a frutos de casca rija, fala connosco e adaptamos a fórmula com outro óleo de base.",
-    en: "contains sweet almond oil: if you have a tree-nut allergy, talk to us and we will adapt the formula with a different base oil.",
-    fr: "contient de l'huile d'amande douce : en cas d'allergie aux fruits à coque, parlez-nous-en et nous adapterons la formule avec une autre huile de base.",
+    pt: "contém óleo de amêndoas doces.",
+    en: "contains sweet almond oil.",
+    fr: "contient de l’huile d’amande douce.",
   },
   "oleo-essencial-de-limao": {
     pt: "contém óleo essencial de limão, um óleo cítrico que pode ser fotossensibilizante: evita a exposição solar direta na zona de aplicação nas horas seguintes.",

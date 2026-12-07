@@ -249,7 +249,6 @@ function StandardPurchasePanel({ product, locale = "pt" }: { product: Product; l
           {scents.length >= MAX_SCENTS ? <p className="mt-3 text-[0.85rem] text-ink/70">{t.products.scentMaxReached}</p> : null}
           {scents.includes(HARSH_SCENT) ? (
             <p role="alert" className="mt-3 rounded-2xl bg-clay/10 px-4 py-3 text-[0.88rem] leading-relaxed text-ink/85">
-              <span className="label-brand mr-2 text-clay">{t.products.allergenNoteLabel}</span>
               {t.products.scentHarsh}
             </p>
           ) : null}

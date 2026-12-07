@@ -124,7 +124,7 @@ export const pt = {
     recommendedFor: "aconselhado para",
     notRecommendedFor: "não aconselhado para",
     ingredientsLabel: "ingredientes",
-    allergenNoteLabel: "atenção",
+    flammable: "inflamável",
     noIngredientsListed:
       "a lista de ingredientes deste produto ainda não está publicada. fala connosco para saber mais.", // ui
     noCopy: "a história deste produto ainda está a ser escrita cá em casa.", // ui

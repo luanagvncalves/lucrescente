@@ -67,7 +67,9 @@ export default async function ProductPage({ params, searchParams }: Params) {
   const shownIngredients = alphabetical(scentProduct ? product.ingredients.filter((i) => !SCENT_INGREDIENT_SLUGS.has(i.slug)) : product.ingredients, (i) => getIngredientName(i.slug, locale, i.name), locale);
   // with a scent picker the cautions are not listed oil by oil (the product holds whichever oils
   // are chosen); the one about cinnamon appears in the picker itself, when it is chosen
-  const allergenNote = getAllergenNote(scentProduct ? [] : product.ingredients.map((i) => i.slug), locale, product.slug);
+  const ingredientSlugs = product.ingredients.map((ingredient) => ingredient.slug);
+  const isFlammable = ingredientSlugs.includes("alcool-96");
+  const allergenNote = isFlammable ? null : getAllergenNote(scentProduct ? [] : ingredientSlugs, locale, product.slug);
 
   // Keep the carousel in the same translated alphabetical order as the catalogue.
   const all = await getProducts();
@@ -135,10 +137,9 @@ export default async function ProductPage({ params, searchParams }: Params) {
         details={<>
           <h1 className="text-h1 text-forest lowercase">{copy.name}</h1>
 
-          <section className="mt-8" aria-labelledby="ingredientes-produto">
-            <h2 id="ingredientes-produto" className="label-brand text-moss">{t.products.ingredientsLabel}</h2>
+          <section className="mt-8" aria-label={t.products.ingredientsLabel}>
             {shownIngredients.length ? (
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-2">
                 {shownIngredients.map((i) => (
                   <li key={i.slug}>
                     <Link
@@ -151,20 +152,18 @@ export default async function ProductPage({ params, searchParams }: Params) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 text-[0.95rem] text-ink/70">
+              <p className="text-[0.95rem] text-ink/70">
                 {t.products.noIngredientsListed}
               </p>
             )}
-            {/*
-              The caution that comes out of the ingredient list itself —
-              essential oils, bicarbonate, a citrus oil in the sun, a tree nut.
-              It is written per ingredient in `allergen-notes.ts`, which until
-              now was never rendered anywhere: the notes and their translations
-              existed, and no page asked for them.
-            */}
+            {isFlammable ? (
+              <p className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-sage px-4 py-2 text-sm font-medium text-white">
+                <span aria-hidden="true" className="grid size-5 place-items-center rounded-full border border-current leading-none">!</span>
+                {t.products.flammable}
+              </p>
+            ) : null}
             {allergenNote ? (
               <p className="mt-4 rounded-2xl bg-clay/10 px-4 py-3 text-[0.88rem] leading-relaxed text-ink/85">
-                <span className="label-brand mr-2 text-clay">{t.products.allergenNoteLabel}</span>
                 {allergenNote}
               </p>
             ) : null}
