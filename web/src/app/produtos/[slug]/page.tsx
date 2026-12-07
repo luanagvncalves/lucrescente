@@ -13,6 +13,7 @@ import { brandSentence } from "@/lib/brand-case";
 import { Label } from "@/components/ui/typography";
 import { Pause } from "@/components/ui/motifs";
 import { ProductImage } from "@/components/ui/product-image";
+import { ProductProfileLayout } from "@/components/product/product-profile-layout";
 import { ProductFeedback } from "@/components/product/product-feedback";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { RelatedCarousel } from "@/components/product/related-carousel";
@@ -114,8 +115,8 @@ export default async function ProductPage({ params, searchParams }: Params) {
         </Link>
       </nav>
 
-      <div className="product-profile-layout mt-6">
-        <div className="flex min-w-0 flex-col gap-4">
+      <ProductProfileLayout
+        purchase={<>
           <div className="min-w-0" data-product-gallery>
           {product.images.length > 1 ? (
             <ProductGallery key={product.slug} images={product.images} name={copy.name} locale={locale} />
@@ -129,13 +130,9 @@ export default async function ProductPage({ params, searchParams }: Params) {
           <div className="purchase-card-slot min-w-0 max-w-[60vh]">
             <PurchasePanel product={product} locale={locale} />
           </div>
-          <div className="min-w-0 max-w-[60vh]">
-            <ProductFeedback slug={product.slug} name={copy.name} locale={locale} />
-          </div>
-        </div>
-
-        {/* Product details, ingredients and description beside the gallery. */}
-        <div className="product-details min-w-0" data-product-details>
+        </>}
+        feedback={<ProductFeedback slug={product.slug} name={copy.name} locale={locale} />}
+        details={<>
           <h1 className="text-h1 text-forest lowercase">{copy.name}</h1>
 
           <section className="mt-8" aria-labelledby="ingredientes-produto">
@@ -205,8 +202,8 @@ export default async function ProductPage({ params, searchParams }: Params) {
 
             {product.is_deodorant ? <p className="mt-5 text-[0.95rem] text-ink/80 measure">{t.products.deodorantFact}</p> : null}
           </div>
-        </div>
-      </div>
+        </>}
+      />
 
       {/* the spiral now marks the end of the product itself, before the
           carousel of everything else, rather than splitting the photograph

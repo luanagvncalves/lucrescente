@@ -553,6 +553,9 @@ body:has(main > [data-home-hero]) > footer {
   margin-top: 0;
 }
 
+.product-profile-feedback {
+  max-width: 60vh;
+}
 .product-profile-layout {
   display: grid;
   align-items: start;
@@ -562,6 +565,16 @@ body:has(main > [data-home-hero]) > footer {
   .product-profile-layout {
     grid-template-columns: minmax(0, min(48%, 60vh)) minmax(0, 1fr);
     column-gap: 2.5rem;
+  }
+  .product-profile-purchase { grid-area: 1 / 1; }
+  .product-profile-details { grid-area: 1 / 2; }
+  .product-profile-layout[data-feedback-column] .product-profile-feedback {
+    grid-area: 1 / 1;
+    margin-top: calc(var(--feedback-offset) + 1rem);
+  }
+  .product-profile-layout[data-feedback-column="details"] .product-profile-feedback {
+    grid-column: 2;
+    max-width: none;
   }
 }
 @media (min-width: 1024px) {
