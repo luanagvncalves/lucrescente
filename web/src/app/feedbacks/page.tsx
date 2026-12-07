@@ -18,19 +18,19 @@ const reviewedProducts = products.filter((product) =>
   reviewsByDate.some((review) => review.productSlugs.includes(product.slug)),
 );
 
-function TestimonialCard({ item, locale }: { item: Testimonial; locale: ProductLocale }) {
+function TestimonialCard({ item, locale, showProduct }: { item: Testimonial; locale: ProductLocale; showProduct: boolean }) {
   const copy = getTestimonialCopy(item, locale);
   const { stars } = item;
   const month = String(item.month).padStart(2, "0");
 
   return (
-    <figure className="card-brand flex flex-col gap-4 p-6">
+    <figure className="card-brand flex flex-col gap-3 p-5">
       {stars ? <p role="img" aria-label={`${stars}/5`} className="tracking-wide text-clay">{"★".repeat(stars)}</p> : null}
       <blockquote className="whitespace-pre-line font-display text-[1.1rem] leading-snug text-forest">
         {item.verbatim === false ? copy.quote : `“${copy.quote}”`}
       </blockquote>
       <figcaption className="text-sm text-ink/75">
-        <p className="font-medium">{copy.product}</p>
+        {showProduct ? <p className="font-medium">{copy.product}</p> : null}
         <time dateTime={`${item.year}-${month}`}>{getTestimonialDate(item, locale)}</time>
       </figcaption>
     </figure>
@@ -65,10 +65,10 @@ export default async function FeedbacksPage({ searchParams }: { searchParams: Pr
 
       <section id="arquivo" aria-labelledby="arquivo-titulo" className="mt-12 scroll-mt-24">
         <h2 id="arquivo-titulo" className="mb-5 text-h3 text-forest">{folder?.name ?? archiveTitle[locale]}</h2>
-        <ul className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="columns-1 gap-0 sm:columns-2 lg:columns-3">
           {visible.map((item) => (
-            <li key={item.id}>
-              <TestimonialCard item={item} locale={locale} />
+            <li key={item.id} className="break-inside-avoid">
+              <TestimonialCard item={item} locale={locale} showProduct={Boolean(folder)} />
             </li>
           ))}
         </ul>
