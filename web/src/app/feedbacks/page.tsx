@@ -68,7 +68,7 @@ export default async function FeedbacksPage({ searchParams }: { searchParams: Pr
         <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           {visible.map((item) => (
             <li key={item.id} className="break-inside-avoid pb-4">
-              <TestimonialCard item={item} locale={locale} showProduct={Boolean(folder)} />
+              <TestimonialCard item={item} locale={locale} showProduct={!folder} />
             </li>
           ))}
         </ul>
