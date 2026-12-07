@@ -461,7 +461,7 @@ section[aria-labelledby="usados"] a:focus-visible .product-card-alternate {
 @media (hover: hover) and (pointer: fine) {
   section[aria-labelledby="destaques"] a.card-brand:hover .product-card-alternate,
   section[aria-labelledby="usados"] a:hover .product-card-alternate,
-  .frame-brand:hover:not(:has(button:hover)) > .gallery-hover-preview {
+  section[aria-labelledby="historia"] .frame-brand:hover > .product-card-alternate {
     opacity: 1;
   }
 }

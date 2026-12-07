@@ -44,6 +44,7 @@ export function SectionHeader({
   as: As = H2,
   /** Overrides the default 20ch measure — a short title can be held on one line. */
   titleClassName = "max-w-[20ch]",
+  subtitleClassName = "measure",
   /**
    * Lands on the heading itself. A `<section aria-labelledby="…">` needs the id
    * to exist or the section has no name at all, which is worse than having no
@@ -58,6 +59,7 @@ export function SectionHeader({
   tone?: "moss" | "violet";
   as?: typeof H1 | typeof H2;
   titleClassName?: string;
+  subtitleClassName?: string;
   titleId?: string;
 }) {
   return (
@@ -66,7 +68,7 @@ export function SectionHeader({
       <As id={titleId} className={`${titleClassName} section-title`}>
         {title}
       </As>
-      {subtitle ? <p className="text-body-lg text-ink/90 measure">{subtitle}</p> : null}
+      {subtitle ? <p className={`text-body-lg text-ink/90 ${subtitleClassName}`}>{subtitle}</p> : null}
     </div>
   );
 }

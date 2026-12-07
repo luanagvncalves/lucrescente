@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDictionary } from "@/lib/i18n";
 import { getCategories, getIngredients, getProducts, getProductsBySlugs } from "@/lib/catalog";
 import { featuredSlugs } from "@/data/catalog";
-import { editorial } from "@/data/editorial";
+import { aboutAlternatePhoto, editorial } from "@/data/editorial";
 import { LinkButton, TextLink } from "@/components/ui/button";
 import { H2, Label, SectionHeader } from "@/components/ui/typography";
 import { Crescent, Pause } from "@/components/ui/motifs";
@@ -165,7 +165,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <div className="container-brand section-gap">
           <Reveal>
             {/* short enough to hold on one line, so it is not broken in two */}
-            <SectionHeader titleId="categorias" title={t.home.productsTitle} subtitle={t.home.productsSubtitle} titleClassName="max-w-none sm:whitespace-nowrap" />
+            <SectionHeader titleId="categorias" title={t.home.productsTitle} subtitle={t.home.productsSubtitle} subtitleClassName="max-w-none lg:max-xl:text-base" titleClassName="max-w-none sm:whitespace-nowrap" />
           </Reveal>
           <div className="mt-10 flex flex-col gap-10">
             {categoryGroups.map((group) => (
@@ -177,7 +177,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                   {group.tiles.map((tile, tileIndex) => (
                     <Reveal as="li" key={tile.key} delay={tileIndex * 0.07}>
                       <Link href={tile.href} className="group block">
-                        <div className="relative aspect-square overflow-hidden rounded-[20px] border border-moss/18 bg-ivory">
+                        <div className="relative aspect-square overflow-hidden rounded-[20px] border border-moss/18 bg-ivory shadow-[0_3px_6px_rgb(34_57_37_/_0.16),0_12px_22px_rgb(34_57_37_/_0.14)]">
                           {tile.imageSrc ? (
                             <Image src={tile.imageSrc} alt={tile.imageAlt} fill sizes="(min-width: 768px) 20vw, 50vw" className="object-cover transition-transform duration-500 ease-[var(--ease-calm)] group-hover:scale-[1.02]" />
                           ) : (
@@ -235,10 +235,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               {editorial.sobre ? (
                 <div className="frame-brand relative aspect-[5/4] bg-paper">
                   <Image src={editorial.sobre.path} alt={getImageAlt(editorial.sobre.alt, locale)} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
+                  <Image src={aboutAlternatePhoto.path} alt="" aria-hidden="true" fill sizes="(min-width: 768px) 58vw, 100vw" className="product-card-alternate pointer-events-none object-cover opacity-0 transition-opacity duration-500 motion-reduce:transition-none" />
                 </div>
               ) : null}
             </Reveal>
-            <div className="md:col-span-5">
+            <div className="md:col-span-5 shadow-[0_3px_6px_rgb(34_57_37_/_0.16),0_12px_22px_rgb(34_57_37_/_0.14)]">
               <Reveal delay={0.1}>
                 <Label>{t.about.label}</Label>
                 <h2 id="historia" className="mt-4 text-h2 text-forest lowercase">
@@ -261,14 +262,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <div className="container-brand section-gap">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-2xl">
+              <div className="w-full">
                 <Label tone="violet">{t.ingredients.label}</Label>
                 {/* held on one line from `sm` up: broken in two, the last two
                     words fell onto a line of their own */}
                 <H2 id="ingredientes" className="mt-4 sm:whitespace-nowrap">
                   {t.home.ingredientsTitle}
                 </H2>
-                <p className="mt-4 text-body-lg measure">{t.home.ingredientsSubtitle}</p>
+                <p className="mt-4 text-body-lg lg:max-xl:text-base">{t.home.ingredientsSubtitle}</p>
               </div>
             </div>
           </Reveal>

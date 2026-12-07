@@ -24,10 +24,10 @@ export function Header() {
   // is reachable from any page without scrolling to the bottom — it answers
   // what people ask before they buy, including how returns work.
   const links = [
-    { href: "/produtos", label: t.nav.products },
     { href: "/ingredientes", label: t.nav.ingredients },
-    { href: "/sobre", label: t.nav.about },
+    { href: "/produtos", label: t.nav.products },
     { href: "/eventos", label: locale === "en" ? "events" : locale === "fr" ? "événements" : "eventos" },
+    { href: "/sobre", label: t.nav.about },
     { href: "/perguntas-frequentes", label: t.faq.label },
   ];
 
@@ -52,7 +52,7 @@ export function Header() {
       <div className="container-brand flex h-[72px] items-center justify-between gap-6">
         <Link href={`/${query}`} className="flex items-center gap-3" aria-label={t.nav.homeLink}>
           <Image src="/brand/logo.png" alt="" width={44} height={44} className="rounded-full" priority />
-          <span className="font-display text-[1.7rem] leading-none text-forest">lucrescente</span>
+          <span className="font-display text-[1.9rem] leading-none text-forest">lucrescente</span>
         </Link>
 
         {/*
@@ -126,21 +126,32 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col bg-forest text-ivory lg:hidden on-dark"
+            className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col overflow-y-auto bg-forest text-ivory lg:hidden on-dark"
           >
-            <nav aria-label={t.nav.mainNavMobile} className="container-brand flex flex-1 flex-col justify-center gap-2">
-              {[{ href: "/", label: t.nav.home }, ...links].map((l, i) => (
-                <motion.div
-                  key={l.href}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 * i, duration: 0.3 }}
-                >
-                  <Link href={`${l.href}${query}`} className="block py-3 font-display text-[2.4rem] leading-tight lowercase text-ivory">
-                    {l.label}
-                  </Link>
-                </motion.div>
+            <nav aria-label={t.nav.mainNavMobile} className="container-brand grid flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 py-6 sm:gap-6">
+              {[links.slice(0, 3), links.slice(3)].map((group, index) => (
+                <ul key={group[0].href} className={index === 0 ? "col-start-1 row-start-1 text-right" : "col-start-3 row-start-1"}>
+                  {group.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={`${link.href}${query}`}
+                        onClick={() => setMenuOpen(false)}
+                        className="flex min-h-11 items-center py-2 font-display text-[clamp(0.94rem,4vw,2rem)] leading-tight lowercase text-ivory"
+                      >
+                        <span className="w-full">{link.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               ))}
+              <Link
+                href={`/${query}`}
+                onClick={() => setMenuOpen(false)}
+                aria-label={t.nav.homeLink}
+                className="col-start-2 row-start-1 flex min-h-11 items-center px-1 font-display text-[clamp(1.6rem,6.8vw,3.8rem)] leading-none text-ivory"
+              >
+                lucrescente
+              </Link>
             </nav>
             <div className="container-brand flex flex-col gap-6 pb-10">
               <div className="flex gap-2">

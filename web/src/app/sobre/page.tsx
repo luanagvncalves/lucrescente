@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDictionary, t } from "@/lib/i18n";
 import type { ProductLocale } from "@/content/product-locales";
 import { ProductGallery } from "@/components/product/product-gallery";
-import { editorial } from "@/data/editorial";
+import { aboutAlternatePhoto, editorial } from "@/data/editorial";
 import { Label } from "@/components/ui/typography";
 import { Pause, Spiral } from "@/components/ui/motifs";
 import { Reveal } from "@/components/ui/reveal";
@@ -36,11 +36,10 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
             <ProductGallery
               images={[
                 { path: photo.path, alt: photo.alt, is_primary: true, sort_order: 0 },
-                { path: "/images/editorial/sobre-2.jpg", alt: "duas mulheres a sorrir dentro de uma tenda branca, com uma mesa rosa de produtos lucrescente e girassóis", is_primary: false, sort_order: 1 },
+                { ...aboutAlternatePhoto, is_primary: false, sort_order: 1 },
               ]}
               name={d.about.title}
               locale={locale}
-              previewNextOnHover
             />
           ) : null}
         </Reveal>
