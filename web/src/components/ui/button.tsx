@@ -5,7 +5,7 @@ type Variant = "primary" | "secondary" | "ghost" | "onDark";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-ui font-medium lowercase transition-[background-color,color,transform,border-color] duration-200 ease-[var(--ease-calm)] disabled:cursor-not-allowed disabled:opacity-60 select-none";
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-ui font-medium lowercase transition-[background-color,color,translate,border-color,box-shadow] duration-200 ease-[var(--ease-calm)] disabled:cursor-not-allowed disabled:opacity-60 select-none";
 
 const sizes: Record<Size, string> = {
   md: "h-12 px-5 text-[0.95rem]",
@@ -13,11 +13,11 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "bg-forest text-white hover:bg-moss active:translate-y-px",
+  primary: "bg-forest text-white shadow-[0_2px_5px_rgb(34_57_37_/_0.24)] hover:bg-moss hover:shadow-[0_5px_12px_rgb(34_57_37_/_0.28)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-px",
   secondary:
-    "bg-transparent text-forest border border-forest/60 hover:border-forest hover:bg-forest/5 active:translate-y-px",
+    "bg-transparent text-forest border border-forest/60 hover:border-forest hover:bg-forest/5 motion-safe:active:translate-y-px",
   ghost: "bg-transparent text-forest hover:bg-forest/5 px-3",
-  onDark: "bg-ivory text-forest hover:bg-paper active:translate-y-px",
+  onDark: "bg-ivory text-forest hover:bg-paper motion-safe:active:translate-y-px",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra = "") {

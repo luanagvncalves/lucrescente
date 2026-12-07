@@ -65,9 +65,9 @@ export default async function FeedbacksPage({ searchParams }: { searchParams: Pr
 
       <section id="arquivo" aria-labelledby="arquivo-titulo" className="mt-12 scroll-mt-24">
         <h2 id="arquivo-titulo" className="mb-5 text-h3 text-forest">{folder?.name ?? archiveTitle[locale]}</h2>
-        <ul className="columns-1 gap-0 sm:columns-2 lg:columns-3">
+        <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           {visible.map((item) => (
-            <li key={item.id} className="break-inside-avoid">
+            <li key={item.id} className="break-inside-avoid pb-4">
               <TestimonialCard item={item} locale={locale} showProduct={Boolean(folder)} />
             </li>
           ))}
