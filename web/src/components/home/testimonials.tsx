@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { SectionHeader } from "@/components/ui/typography";
 import { Reveal } from "@/components/ui/reveal";
+import { LinkButton } from "@/components/ui/button";
 import { getTestimonialDate, getTestimonialCopy, type Testimonial } from "@/data/testimonials";
 import type { ProductLocale } from "@/content/product-locales";
 
@@ -137,7 +138,12 @@ export function Testimonials({
           bottom it used to end on left the green cut off under the cards */}
       <div className="container-brand section-gap">
         <Reveal>
-          <SectionHeader titleId="testemunhos" label={label} title={title} subtitle={subtitle} />
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <SectionHeader titleId="testemunhos" label={label} title={title} subtitle={subtitle} />
+            <LinkButton href={locale === "pt" ? "/feedbacks" : `/feedbacks?idioma=${locale}`}>
+              {{ pt: "ver todos", en: "see all", fr: "voir tous les avis" }[locale]}
+            </LinkButton>
+          </div>
         </Reveal>
 
         <Reveal>
