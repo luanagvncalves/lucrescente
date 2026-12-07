@@ -261,9 +261,9 @@ const collected: Testimonial[] = [
   {
     id: "champo-aveia-abril-2025",
     productSlugs: ["champo-secos"],
-    quote: "Os vossos produtos são incríveis! O champô sólido de aveia para peles atopicas é extraordinário! depois de 2 utilizações, o meu menino ficou sem caspas. é a primeira vez que um produto funciona tão bem, alem de ser natural […]. O que o mundo precisa!",
+    quote: "Os vossos produtos são incríveis! O champô sólido de aveia para peles atopicas é extraordinário! depois de 2 utilizações, o meu menino ficou sem caspas. é a primeira vez que um produto funciona tão bem, alem de ser natural e livre de conservantes. O que o mundo precisa!",
     quoteLang: "pt",
-    translations: {"en":"Your products are incredible! The solid oat shampoo for atopic skin is extraordinary! After two uses, my little boy had no more dandruff. It’s the first time a product has worked so well, and it’s natural […]. Just what the world needs!","fr":"Vos produits sont incroyables ! Le shampoing solide à l’avoine pour peaux atopiques est extraordinaire ! Après deux utilisations, mon petit garçon n’avait plus de pellicules. C’est la première fois qu’un produit fonctionne aussi bien, et en plus il est naturel […]. C’est ce dont le monde a besoin !"},
+    translations: {"en":"Your products are incredible! The solid oat shampoo for atopic skin is extraordinary! After two uses, my little boy had no more dandruff. It’s the first time a product has worked so well, and it’s natural and preservative-free. Just what the world needs!","fr":"Vos produits sont incroyables ! Le shampoing solide à l’avoine pour peaux atopiques est extraordinaire ! Après deux utilisations, mon petit garçon n’avait plus de pellicules. C’est la première fois qu’un produit fonctionne aussi bien, et en plus il est naturel et sans conservateurs. C’est ce dont le monde a besoin !"},
     product: "champô sólido para cabelos secos",
     productTranslations: {"en":"solid shampoo for dry hair","fr":"shampoing solide pour cheveux secs"},
     stars: 5,
