@@ -375,7 +375,3 @@ export function getIngredientCopy(slug: string, locale: ProductLocale, fallback:
 export function getIngredientName(slug: string, locale: ProductLocale, fallback: string): string {
   return brandCase(copy[slug]?.[locale]?.name ?? fallback);
 }
-
-export function hasIngredientCardDescription(slug: string): boolean {
-  return slug !== "conservante-cosgard" && slug !== "d-pantenol-provitamina-b5";
-}

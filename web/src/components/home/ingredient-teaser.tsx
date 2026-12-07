@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Ingredient } from "@/lib/types";
 import { Reveal } from "@/components/ui/reveal";
-import { getIngredientCategoryName, getIngredientCopy, getIngredientName, hasIngredientCardDescription } from "@/content/ingredient-locales";
+import { getIngredientCategoryName, getIngredientCopy, getIngredientName } from "@/content/ingredient-locales";
 import { alphabetical } from "@/lib/alphabetical";
 import type { ProductLocale } from "@/content/product-locales";
 
@@ -40,7 +40,7 @@ export function IngredientTeaserGrid({ items, locale = "pt" }: { items: Ingredie
                     {copy.name}
                   </p>
                   {i.scientific_name ? <p className="mt-1 text-[0.85rem] italic text-ink/70">{i.scientific_name}</p> : null}
-                  {copy.properties && hasIngredientCardDescription(i.slug) ? (
+                  {copy.properties ? (
                     <p className="mt-3 line-clamp-2 text-[0.85rem] leading-relaxed text-ink/75">{copy.properties}</p>
                   ) : null}
                 </>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { t, getDictionary } from "@/lib/i18n";
 import { getIngredients } from "@/lib/catalog";
-import { getIngredientCategoryName, getIngredientCopy, hasIngredientCardDescription } from "@/content/ingredient-locales";
+import { getIngredientCategoryName, getIngredientCopy } from "@/content/ingredient-locales";
 import type { ProductLocale } from "@/content/product-locales";
 import { H1, SectionHeader } from "@/components/ui/typography";
 import { IngredientIndex } from "@/components/ingredient/ingredient-index";
@@ -26,7 +26,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
     return {
       slug: i.slug,
       name: copy.name,
-      origin: hasIngredientCardDescription(i.slug) ? copy.origin : "",
+      origin: copy.origin,
       scientific_name: i.scientific_name,
       category: i.category,
       categoryLabel: getIngredientCategoryName(i.category, locale, i.category),

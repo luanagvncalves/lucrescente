@@ -458,7 +458,8 @@ section[aria-labelledby="destaques"] a.card-brand:focus-visible .product-card-al
   opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
-  section[aria-labelledby="destaques"] a.card-brand:hover .product-card-alternate {
+  section[aria-labelledby="destaques"] a.card-brand:hover .product-card-alternate,
+  .frame-brand:hover:not(:has(button:hover)) > .gallery-hover-preview {
     opacity: 1;
   }
 }

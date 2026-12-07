@@ -58,6 +58,7 @@ export default async function IngredientPage({ params, searchParams }: Params) {
         <Label tone="violet">{categoryLabel}</Label>
         <h1 className="mt-3 text-h2 text-forest">{copy.name}</h1>
         {scientificName ? <p className="mt-3 font-display text-[1.5rem] italic text-clay">{scientificName}</p> : null}
+        {copy.origin ? <p className="mt-4 max-w-3xl text-[1rem] leading-relaxed text-ink/85">{copy.origin}</p> : null}
       </header>
       <div className="mt-8 grid divide-forest/20 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:divide-x">
         <section aria-label={s.origin + " / INCI"} className="min-w-0 py-5 md:pr-6">

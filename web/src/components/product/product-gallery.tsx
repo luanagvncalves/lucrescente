@@ -7,13 +7,24 @@ import { getImageAlt } from "@/content/image-alt-locales";
 import type { ProductLocale } from "@/content/product-locales";
 import type { ProductImage as Img } from "@/lib/types";
 
-export function ProductGallery({ images, name, locale = "pt" }: { images: Img[]; name: string; locale?: ProductLocale }) {
+export function ProductGallery({
+  images,
+  name,
+  locale = "pt",
+  previewNextOnHover = false,
+}: {
+  images: Img[];
+  name: string;
+  locale?: ProductLocale;
+  previewNextOnHover?: boolean;
+}) {
   const t = getDictionary(locale);
   const [index, setIndex] = useState(0);
   const [requestedIndex, setRequestedIndex] = useState(0);
   const loaded = useRef(new Set<string>());
   const touchStartX = useRef<number | null>(null);
   const largeGallery = images.length > 16;
+  const previewIndex = previewNextOnHover && images.length > 1 ? (index + 1) % images.length : -1;
 
   function selectImage(next: number) {
     setRequestedIndex(next);
@@ -68,7 +79,7 @@ export function ProductGallery({ images, name, locale = "pt" }: { images: Img[];
             }}
             aria-hidden={i !== index}
             sizes="(min-width: 768px) 58vw, 100vw"
-            className={`object-cover object-center transition-opacity duration-200 ${i === index ? "opacity-100" : "pointer-events-none opacity-0"}`}
+            className={`object-cover object-center transition-opacity ${i === index ? "opacity-100" : "pointer-events-none opacity-0"} ${i === previewIndex ? "gallery-hover-preview z-10 duration-500 motion-reduce:transition-none" : "duration-200"}`}
           />
         ) : null)}
 

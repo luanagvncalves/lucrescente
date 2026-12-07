@@ -40,6 +40,7 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
               ]}
               name={d.about.title}
               locale={locale}
+              previewNextOnHover
             />
           ) : null}
         </Reveal>
