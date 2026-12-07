@@ -12,9 +12,9 @@ import { ProductContact } from "./product-contact";
 
 type Group = { id: number; shape: FreshenerShape; quantity: number; oils: [string, string] };
 const copy = {
- pt: { hint: "combina formatos e aromas. cada grupo pode ter até dois óleos essenciais.", group: "grupo", add: "adicionar outro grupo", remove: "remover grupo", edit: "editar", oil: "óleo essencial", none: "sem óleo", total: "total", units: "unidades", limit: "a quantidade escolhida ultrapassa o stock disponível.", request: "feito por encomenda. envia-nos a tua combinação.", noScent: "sem aroma", popular: "combinações populares" },
- en: { hint: "mix shapes and scents. each group can have up to two essential oils.", group: "group", add: "add another group", remove: "remove group", edit: "edit", oil: "essential oil", none: "no oil", total: "total", units: "units", limit: "the selected quantity exceeds available stock.", request: "made to order. send us your combination.", noScent: "unscented", popular: "popular combinations" },
- fr: { hint: "associe formes et parfums. chaque groupe peut contenir jusqu’à deux huiles essentielles.", group: "groupe", add: "ajouter un autre groupe", remove: "supprimer le groupe", edit: "modifier", oil: "huile essentielle", none: "sans huile", total: "total", units: "unités", limit: "la quantité choisie dépasse le stock disponible.", request: "sur commande. envoie-nous ta combinaison.", noScent: "sans parfum", popular: "associations populaires" },
+ pt: { hint: "combina formatos e aromas. cada grupo pode ter até dois óleos essenciais.", bulkPrice: "a partir de 10 ambientadores, cada unidade fica a 1 €.", group: "grupo", add: "adicionar outro grupo", remove: "remover grupo", edit: "editar", oil: "óleo essencial", none: "sem óleo", total: "total", units: "unidades", limit: "a quantidade escolhida ultrapassa o stock disponível.", request: "feito por encomenda. envia-nos a tua combinação.", noScent: "sem aroma", popular: "combinações populares" },
+ en: { hint: "mix shapes and scents. each group can have up to two essential oils.", bulkPrice: "order 10 or more air fresheners and pay €1 each.", group: "group", add: "add another group", remove: "remove group", edit: "edit", oil: "essential oil", none: "no oil", total: "total", units: "units", limit: "the selected quantity exceeds available stock.", request: "made to order. send us your combination.", noScent: "unscented", popular: "popular combinations" },
+ fr: { hint: "associe formes et parfums. chaque groupe peut contenir jusqu’à deux huiles essentielles.", bulkPrice: "à partir de 10 fondants, chaque unité revient à 1 €.", group: "groupe", add: "ajouter un autre groupe", remove: "supprimer le groupe", edit: "modifier", oil: "huile essentielle", none: "sans huile", total: "total", units: "unités", limit: "la quantité choisie dépasse le stock disponible.", request: "sur commande. envoie-nous ta combinaison.", noScent: "sans parfum", popular: "associations populaires" },
 };
 const actionClass = "h-[52px] w-full min-w-0 whitespace-normal break-words !px-3 text-center !text-[0.9rem] leading-tight";
 export function AirFreshenerPanel({ product, locale = "pt" }: { product: Product; locale?: ProductLocale }) {
@@ -26,6 +26,7 @@ export function AirFreshenerPanel({ product, locale = "pt" }: { product: Product
  const avail = variantAvailability(variant);
  const name = getProductCopy(product.slug,locale,{name:product.name}).name;
  const total = groups.reduce((sum,g) => sum + g.quantity,0);
+ const unitPriceCents = avail.kind !== "available" && total >= 10 ? 100 : variant.price_cents;
  const summary = groups.map(g => `${g.quantity} × ${freshenerOptionLabel(freshenerOption(g.shape,g.oils.filter(Boolean)),locale)}`).join("\n");
  const oils = scentsFor(product.slug).sort((a,b)=>a.label[locale].localeCompare(b.label[locale],locale));
  function update(id:number, patch:Partial<Group>) {setGroups(current=>current.map(g=>g.id===id?{...g,...patch}:g));}
@@ -63,7 +64,8 @@ export function AirFreshenerPanel({ product, locale = "pt" }: { product: Product
    </section>)}
   </div>
   {groups.length<12?<button type="button" onClick={addGroup} className="mt-3 min-h-11 w-full rounded-2xl border border-dashed border-moss/45 px-4 py-3 font-ui text-[0.9rem] text-forest transition-colors hover:bg-forest/5">+ {c.add}</button>:null}
-  <div className="my-5 border-t border-moss/25 pt-4" aria-live="polite"><div className="flex items-baseline justify-between gap-3"><span className="text-sm text-moss">{c.total} · {total} {c.units}</span>{variant.price_cents!==null?<span className="font-display text-[1.7rem] text-forest">{formatPrice(variant.price_cents*total)}</span>:null}</div></div>
+  <div className="my-5 border-t border-moss/25 pt-4" aria-live="polite"><div className="flex items-baseline justify-between gap-3"><span className="text-sm text-moss">{c.total} · {total} {c.units}</span>{unitPriceCents!==null?<span className="font-display text-[1.7rem] text-forest">{formatPrice(unitPriceCents*total)}</span>:null}</div></div>
+  <p className="mb-4 text-[0.88rem] font-medium leading-relaxed text-forest">{c.bulkPrice}</p>
   {avail.kind!=="available"?<p className="mb-4 text-[0.88rem] leading-relaxed text-ink/75">{c.request}</p>:total>avail.stock?<p role="alert" className="mb-4 text-sm text-clay">{c.limit}</p>:null}
   <div className="grid grid-cols-2 gap-3" data-product-actions>
    {avail.kind==="available"?<Button size="lg" className={actionClass} disabled={!cart.hydrated || total>avail.stock} onClick={add}>{t.products.addToCart}</Button>:<AnchorButton href={`${t.brand.whatsapp}?text=${encodeURIComponent(t.products.orderMessage(name)+"\n"+summary)}`} target="_blank" rel="noreferrer" size="lg" className={actionClass}>{t.products.talkToUs}</AnchorButton>}
