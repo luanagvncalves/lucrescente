@@ -6,7 +6,6 @@ import { getIngredientBySlug, getIngredients, getProductsForIngredient } from "@
 import { getIngredientCategoryName, getIngredientCopy } from "@/content/ingredient-locales";
 import { brandCase } from "@/lib/brand-case";
 import { getProductCopy, type ProductLocale } from "@/content/product-locales";
-import { Label } from "@/components/ui/typography";
 import { ProductImage } from "@/components/ui/product-image";
 import { alphabetical } from "@/lib/alphabetical";
 import { ingredientIdentity } from "@/content/ingredient-identity";
@@ -45,9 +44,6 @@ export default async function IngredientPage({ params, searchParams }: Params) {
   const identity = ingredientIdentity[slug];
   const originText = identity?.origin[locale] ?? ({ pt: "país de produção por confirmar", en: "country of production to be confirmed", fr: "pays de production à confirmer" }[locale]);
   const inciText = identity?.inci || ({ pt: "designação por confirmar", en: "name to be confirmed", fr: "dénomination à confirmer" }[locale]);
-  const sections: { id: string; title: string; text: string | null }[] = [
-    { id: "sec-propriedades", title: s.properties, text: copy.properties },
-  ];
   return (
     <article className="container-brand pt-8 md:pt-12">
       <nav aria-label={dict.nav.breadcrumb} className="text-[0.85rem] text-ink/70">
@@ -55,10 +51,8 @@ export default async function IngredientPage({ params, searchParams }: Params) {
         <span className="mx-2">/</span><span className="lowercase">{categoryLabel}</span>
       </nav>
       <header className="mt-4">
-        <Label tone="violet">{categoryLabel}</Label>
-        <h1 className="mt-3 text-h2 text-forest">{copy.name}</h1>
+        <h1 className="text-h2 text-forest">{copy.name}</h1>
         {scientificName ? <p className="mt-3 font-display text-[1.5rem] italic text-clay">{scientificName}</p> : null}
-        {copy.origin ? <p className="mt-4 max-w-3xl text-[1rem] leading-relaxed text-ink/85">{copy.origin}</p> : null}
       </header>
       <div className="mt-8 grid divide-forest/20 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:divide-x">
         <section aria-label={s.origin + " / INCI"} className="min-w-0 py-5 md:pr-6">
@@ -71,12 +65,17 @@ export default async function IngredientPage({ params, searchParams }: Params) {
             <p className="mt-2 break-words text-[1rem] leading-relaxed text-ink/85">{inciText}</p>
           </div>
         </section>
-        {sections.filter((sec) => sec.text).map((sec) => (
-          <section key={sec.id} aria-labelledby={sec.id} className="min-w-0 py-5 md:px-6 md:first:pl-0 md:last:pr-0">
-            <h2 id={sec.id} className="text-h3 text-forest lowercase">{sec.title}</h2>
-            <p className="mt-3 text-[1rem] leading-relaxed text-ink/85">{sec.text}</p>
+        {copy.origin || copy.properties ? (
+          <section aria-labelledby={copy.properties ? "sec-propriedades" : undefined} className="min-w-0 py-5 md:pl-6">
+            {copy.origin ? <p className="text-[1rem] leading-relaxed text-ink/85">{copy.origin}</p> : null}
+            {copy.properties ? (
+              <>
+                <h2 id="sec-propriedades" className={`text-h3 text-forest lowercase${copy.origin ? " mt-5" : ""}`}>{s.properties}</h2>
+                <p className="mt-3 text-[1rem] leading-relaxed text-ink/85">{copy.properties}</p>
+              </>
+            ) : null}
           </section>
-        ))}
+        ) : null}
       </div>
       {products.length ? (
         <section aria-labelledby="usados" className="mt-8">
