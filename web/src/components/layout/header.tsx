@@ -67,15 +67,15 @@ export function Header() {
           <div className="hidden items-center justify-end gap-3 lg:flex xl:gap-6">
             {links.slice(0, 3).map(renderNavLink)}
           </div>
-          <Link href={`/${query}`} className="flex items-center gap-2 whitespace-nowrap lg:flex-col lg:gap-0" aria-label={t.nav.homeLink}>
-            <Image src="/brand/logo.png" alt="" width={44} height={44} className="rounded-full lg:size-6" priority />
+          <Link href={`/${query}`} className="flex items-center gap-3 whitespace-nowrap" aria-label={t.nav.homeLink}>
+            <Image src="/brand/logo.png" alt="" width={44} height={44} className="size-11 shrink-0 rounded-full" priority />
             <span className="font-display text-[1.9rem] leading-none text-forest lg:text-[2.15rem]">lucrescente</span>
           </Link>
-          <div className="flex items-center gap-1 lg:gap-2 xl:gap-4">
-            <div className="hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-5">
+          <div className="flex items-center gap-1 xl:gap-4">
+            <div className="hidden items-center gap-2 whitespace-nowrap lg:flex xl:gap-5">
               {links.slice(3).map(renderNavLink)}
             </div>
-            <div className="hidden gap-2 border-l border-moss/15 pl-2 lg:flex xl:pl-4">
+            <div className="hidden gap-1 border-l border-moss/15 pl-2 lg:flex xl:gap-2 xl:pl-4">
               <LanguageButton locale="pt" isMobile={false} />
               <LanguageButton locale="en" isMobile={false} />
               <LanguageButton locale="fr" isMobile={false} />
@@ -83,7 +83,7 @@ export function Header() {
             <button
               type="button"
               onClick={open}
-              className="relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 font-ui text-[0.95rem] font-medium lowercase text-forest hover:bg-forest/5"
+              className="relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 lg:max-xl:px-2 font-ui text-[0.95rem] font-medium lowercase text-forest hover:bg-forest/5"
               aria-label={`${t.nav.cart}, ${t.cart.itemsCount(count)}`}
             >
               <BasketIcon />
