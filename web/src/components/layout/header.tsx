@@ -39,6 +39,20 @@ export function Header() {
     };
   }, [menuOpen]);
 
+  function renderNavLink(l: (typeof links)[number]) {
+    const active = pathname === l.href || pathname.startsWith(l.href + "/");
+    return (
+      <Link
+        key={l.href}
+        href={`${l.href}${query}`}
+        aria-current={active ? "page" : undefined}
+        className={`flex h-11 items-center font-ui text-[0.95rem] font-medium lowercase transition-colors hover:text-forest ${active ? "text-forest underline decoration-moss/60 underline-offset-8" : "text-ink/80"}`}
+      >
+        {l.label}
+      </Link>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-40">
       <a
@@ -49,73 +63,53 @@ export function Header() {
       </a>
       {/* blur lives on the bar, not on <header>: backdrop-filter would make the header the containing block for the fixed mobile menu */}
       <div className="relative z-10 border-b border-moss/15 bg-ivory/92 backdrop-blur-sm">
-      <div className="container-brand flex h-[72px] items-center justify-between gap-6">
-        <Link href={`/${query}`} className="flex items-center gap-3" aria-label={t.nav.homeLink}>
-          <Image src="/brand/logo.png" alt="" width={44} height={44} className="rounded-full" priority />
-          <span className="font-display text-[1.9rem] leading-none text-forest">lucrescente</span>
-        </Link>
-
-        {/*
-          `lg`, not `md`: five links plus the three languages plus the basket
-          need about 900px, and at md (768px) the row ran 200px past the edge
-          and the whole site scrolled sideways on a tablet. The breakpoint moved
-          when "perguntas frequentes" became the fifth link.
-        */}
-        <nav aria-label={t.nav.mainNav} className="hidden items-center gap-3 lg:flex xl:gap-6">
-          {links.map((l) => {
-            const active = pathname === l.href || pathname.startsWith(l.href + "/");
-            return (
-              <Link
-                key={l.href}
-                href={`${l.href}${query}`}
-                aria-current={active ? "page" : undefined}
-                className={`flex h-11 items-center font-ui text-[0.95rem] font-medium lowercase transition-colors hover:text-forest ${active ? "text-forest underline decoration-moss/60 underline-offset-8" : "text-ink/80"}`}
-              >
-                {l.label}
-              </Link>
-            );
-          })}
-          {/* tighter between lg and xl: at 1024 the row is 32px too wide with
-              the roomier desktop spacing, and it is the spacing that gives, not
-              the nav — a laptop should still get the links rather than a menu */}
-          <div className="ml-2 flex gap-2 border-l border-moss/15 pl-5 xl:ml-4 xl:pl-8">
-            <LanguageButton locale="pt" isMobile={false} />
-            <LanguageButton locale="en" isMobile={false} />
-            <LanguageButton locale="fr" isMobile={false} />
+        <nav aria-label={t.nav.mainNav} className="container-brand flex h-[72px] items-center justify-between gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-5 xl:gap-8">
+          <div className="hidden items-center justify-end gap-3 lg:flex xl:gap-6">
+            {links.slice(0, 3).map(renderNavLink)}
+          </div>
+          <Link href={`/${query}`} className="flex items-center gap-2 whitespace-nowrap lg:flex-col lg:gap-0" aria-label={t.nav.homeLink}>
+            <Image src="/brand/logo.png" alt="" width={44} height={44} className="rounded-full lg:size-6" priority />
+            <span className="font-display text-[1.9rem] leading-none text-forest lg:text-[2.15rem]">lucrescente</span>
+          </Link>
+          <div className="flex items-center gap-1 lg:gap-2 xl:gap-4">
+            <div className="hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-5">
+              {links.slice(3).map(renderNavLink)}
+            </div>
+            <div className="hidden gap-2 border-l border-moss/15 pl-2 lg:flex xl:pl-4">
+              <LanguageButton locale="pt" isMobile={false} />
+              <LanguageButton locale="en" isMobile={false} />
+              <LanguageButton locale="fr" isMobile={false} />
+            </div>
+            <button
+              type="button"
+              onClick={open}
+              className="relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 font-ui text-[0.95rem] font-medium lowercase text-forest hover:bg-forest/5"
+              aria-label={`${t.nav.cart}, ${t.cart.itemsCount(count)}`}
+            >
+              <BasketIcon />
+              <span className="hidden sm:inline lg:max-xl:sr-only">{t.nav.cart}</span>
+              {hydrated && count > 0 ? (
+                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1 text-[0.7rem] font-medium text-white">
+                  {count}
+                </span>
+              ) : null}
+            </button>
+            <button
+              type="button"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-forest/5 lg:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="menu-mobile"
+              aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <span className="relative block h-4 w-5">
+                <span className={`absolute left-0 top-0 h-px w-5 bg-current transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
+                <span className={`absolute left-0 top-2 h-px w-5 bg-current transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
+                <span className={`absolute left-0 top-4 h-px w-5 bg-current transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+              </span>
+            </button>
           </div>
         </nav>
-
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={open}
-            className="relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 font-ui text-[0.95rem] font-medium lowercase text-forest hover:bg-forest/5"
-            aria-label={`${t.nav.cart}, ${t.cart.itemsCount(count)}`}
-          >
-            <BasketIcon />
-            <span className="hidden sm:inline">{t.nav.cart}</span>
-            {hydrated && count > 0 ? (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1 text-[0.7rem] font-medium text-white">
-                {count}
-              </span>
-            ) : null}
-          </button>
-          <button
-            type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-forest/5 lg:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="menu-mobile"
-            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            <span className="relative block h-4 w-5">
-              <span className={`absolute left-0 top-0 h-px w-5 bg-current transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
-              <span className={`absolute left-0 top-2 h-px w-5 bg-current transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
-              <span className={`absolute left-0 top-4 h-px w-5 bg-current transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
-            </span>
-          </button>
-        </div>
-      </div>
       </div>
 
       <AnimatePresence>

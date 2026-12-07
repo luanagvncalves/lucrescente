@@ -235,7 +235,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               {editorial.sobre ? (
                 <div className="frame-brand relative aspect-[5/4] bg-paper">
                   <Image src={editorial.sobre.path} alt={getImageAlt(editorial.sobre.alt, locale)} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
-                  <Image src={aboutAlternatePhoto.path} alt="" aria-hidden="true" fill sizes="(min-width: 768px) 58vw, 100vw" className="product-card-alternate pointer-events-none object-cover opacity-0 transition-opacity duration-500 motion-reduce:transition-none" />
+                  <Image src={aboutAlternatePhoto.path} alt="" aria-hidden="true" fill sizes="(min-width: 768px) 58vw, 100vw" className="product-card-alternate pointer-events-none object-cover object-[50%_88%] opacity-0 transition-opacity duration-500 motion-reduce:transition-none" />
                 </div>
               ) : null}
             </Reveal>
