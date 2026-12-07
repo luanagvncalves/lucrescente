@@ -454,11 +454,13 @@ section[aria-labelledby="destaques"] a.card-brand > div:last-child > div {
   margin: 0;
   padding: 0;
 }
-section[aria-labelledby="destaques"] a.card-brand:focus-visible .product-card-alternate {
+section[aria-labelledby="destaques"] a.card-brand:focus-visible .product-card-alternate,
+section[aria-labelledby="usados"] a:focus-visible .product-card-alternate {
   opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   section[aria-labelledby="destaques"] a.card-brand:hover .product-card-alternate,
+  section[aria-labelledby="usados"] a:hover .product-card-alternate,
   .frame-brand:hover:not(:has(button:hover)) > .gallery-hover-preview {
     opacity: 1;
   }

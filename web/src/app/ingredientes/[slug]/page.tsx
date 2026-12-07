@@ -83,10 +83,20 @@ export default async function IngredientPage({ params, searchParams }: Params) {
           <ul className="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {products.map((product) => {
               const name = getProductCopy(product.slug, locale, { name: product.name }).name;
+              const image = product.images[0];
+              const alternateImage = product.images.find((photo) => photo.path !== image?.path);
               return (
                 <li key={product.slug} className="max-w-[260px]">
                   <Link href={`/produtos/${product.slug}${query}`} className="group block focus-visible:outline-offset-4">
-                    <ProductImage image={product.images[0]} ratio="square" fallbackLabel={name} locale={locale} sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw" />
+                    <ProductImage
+                      image={image}
+                      alternateImage={alternateImage}
+                      ratio="square"
+                      fallbackLabel={name}
+                      locale={locale}
+                      sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw"
+                      className="shadow-[0_3px_6px_rgb(34_57_37_/_0.16),0_12px_22px_rgb(34_57_37_/_0.14)]"
+                    />
                     <div className="mt-3 flex items-start justify-between gap-3 text-forest">
                       <h3 className="font-display text-[1.25rem] leading-tight lowercase group-hover:underline underline-offset-4">{name}</h3>
                       <span aria-hidden="true" className="text-moss">→</span>

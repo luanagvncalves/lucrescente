@@ -6,6 +6,7 @@ import { Crescent } from "./motifs";
 
 type Props = {
   image: { path: string; alt: string } | null | undefined;
+  alternateImage?: { path: string };
   /** intrinsic aspect: portrait for cards/hero, square for thumbnails */
   ratio?: "portrait" | "square" | "wide";
   sizes?: string;
@@ -25,7 +26,7 @@ const ratios = { portrait: "aspect-[3/4]", square: "aspect-square", wide: "aspec
  * Real photo with next/image, or an honest solid-color frame with the crescent motif
  * when a product has no photograph in the supplied set.
  */
-export function ProductImage({ image, ratio = "portrait", sizes = "(min-width: 1024px) 33vw, 100vw", priority, loading, className = "", fallbackLabel, rounded = true, locale = "pt" }: Props) {
+export function ProductImage({ image, alternateImage, ratio = "portrait", sizes = "(min-width: 1024px) 33vw, 100vw", priority, loading, className = "", fallbackLabel, rounded = true, locale = "pt" }: Props) {
   const shape = `${ratios[ratio]} ${rounded ? "rounded-[20px]" : ""} overflow-hidden`;
   const noPhoto = getDictionary(locale).products.noPhoto;
   if (!image) {
@@ -45,6 +46,16 @@ export function ProductImage({ image, ratio = "portrait", sizes = "(min-width: 1
   return (
     <div className={`relative bg-paper ${shape} ${className}`}>
       <Image src={image.path} alt={getImageAlt(image.alt, locale)} fill sizes={sizes} priority={priority} loading={priority ? undefined : loading} className="object-cover" />
+      {alternateImage ? (
+        <Image
+          src={alternateImage.path}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes={sizes}
+          className="product-card-alternate pointer-events-none object-cover opacity-0 transition-opacity duration-500 motion-reduce:transition-none"
+        />
+      ) : null}
     </div>
   );
 }
