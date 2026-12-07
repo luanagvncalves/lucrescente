@@ -130,7 +130,7 @@ export const getIngredientBySlug = cache(
       if (error) throw error;
       return data;
     },
-    ["ingredient-by-slug"],
+    ["ingredient-by-slug", "v2"],
     { revalidate: INGREDIENT_TTL, tags: ["ingredients"] },
   ),
 );
