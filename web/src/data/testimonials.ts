@@ -32,7 +32,9 @@ export type Testimonial = {
   translations?: Partial<Record<ProductLocale, string>>;
   product: string;
   productTranslations?: Partial<Record<ProductLocale, string>>;
-  stars: number;
+  stars?: number;
+  productSlugs?: readonly string[];
+  month?: number;
   year?: number;
   verbatim?: boolean;
 };
@@ -43,6 +45,13 @@ export function getTestimonialCopy(item: Testimonial, locale: ProductLocale): { 
   return { quote, product };
 }
 
+export function getTestimonialDate(item: Testimonial, locale: ProductLocale): string | undefined {
+  if (!item.year) return undefined;
+  if (!item.month) return String(item.year);
+  return new Intl.DateTimeFormat({ pt: "pt-PT", en: "en", fr: "fr" }[locale], { month: "long", year: "numeric", timeZone: "UTC" })
+    .format(new Date(Date.UTC(item.year, item.month - 1, 1)));
+}
+
 /**
  * Authored grouped by product, because that is how they are collected and
  * edited. What the site shows is `testimonials` below, which interleaves these
@@ -50,7 +59,27 @@ export function getTestimonialCopy(item: Testimonial, locale: ProductLocale): { 
  */
 const collected: Testimonial[] = [
   {
+    "id": "champo-oleoso-dezembro-2025",
+    "productSlugs": [
+      "champo-oleosos"
+    ],
+    "quote": "Já passou 1 semana desde que lavei o cabelo pela primeira vez com o champô sólido e já noto diferenças :) O meu cabelo está menos oleoso e não preciso de o lavar tão recorrentemente. O cheirinho também é incrível e acredito que o champô me vai durar bastante tempo.",
+    "quoteLang": "pt",
+    "translations": {
+      "en": "It’s been a week since I first washed my hair with the solid shampoo and I can already see a difference :) My hair is less oily and I don’t need to wash it as often. It smells amazing too, and I think the shampoo will last me quite a while.",
+      "fr": "Ça fait une semaine que j’ai lavé mes cheveux pour la première fois avec le shampoing solide et je vois déjà la différence :) Mes cheveux sont moins gras et je n’ai pas besoin de les laver aussi souvent. Il sent aussi incroyablement bon et je pense qu’il va me durer longtemps."
+    },
+    "product": "champô sólido para cabelos oleosos",
+    "productTranslations": {
+      "en": "solid shampoo for oily hair",
+      "fr": "shampoing solide pour cheveux gras"
+    },
+    "year": 2025,
+    "month": 12
+  },
+  {
     id: "spray-relax-kit",
+    productSlugs: ["spray-relaxante","roll-on-relaxamento","batom-herpes"],
     quote: "amei cada produto! recomendo 5*",
     quoteLang: "pt",
     translations: { en: "loved every product! 5* recommend", fr: "j'ai adoré chaque produit ! je recommande 5*" },
@@ -99,6 +128,7 @@ const collected: Testimonial[] = [
   },
   {
     id: "roll-on-respiratorio",
+    productSlugs: ["roll-on-sinusite"],
     quote: "Já usei o roll on respiratório!! Já expectorei e tudo. Coloquei no peito, na base e laterais das narinas.",
     quoteLang: "pt",
     translations: {
@@ -112,7 +142,8 @@ const collected: Testimonial[] = [
   },
   {
     id: "sabonete-rosto",
-    quote: "Adoro o sabonete para a cara! Nota-se mesmo a diferença, deixa a cara super limpinha e muito macia, amooooo.",
+    productSlugs: ["sabonete-de-rosto"],
+    quote: "Adoro o sabonete para a cara! Nota-se mesmo a diferença, deixa a cara super limpinha e muito macia, amoooooo",
     quoteLang: "pt",
     translations: {
       en: "I love the face soap! You can really tell the difference, it leaves my face super clean and really soft, I loooove it.",
@@ -122,9 +153,11 @@ const collected: Testimonial[] = [
     productTranslations: { en: "face soap", fr: "savon pour le visage" },
     stars: 5,
     year: 2025,
+    month: 10,
   },
   {
     id: "sabonete-rosto-must",
+    productSlugs: ["sabonete-de-rosto"],
     quote: "O sabonete de rosto para mim já é um must, gosto muito x)",
     quoteLang: "pt",
     translations: {
@@ -137,8 +170,8 @@ const collected: Testimonial[] = [
   },
   {
     id: "champo-dermatite",
-    quote:
-      "comprei um champô sólido para o couro cabeludo sensível que adorei, tinha imensa dermatite e desde que o uso não voltei a ter.",
+    productSlugs: ["champo-secos"],
+    quote: "Comprei um champô sólido para o couro cabeludo sensível que adorei, tinha imensa dermatite e desde que o uso não voltei a ter.",
     quoteLang: "pt",
     translations: {
       en: "I bought a solid shampoo for sensitive scalp that I loved, I had a lot of dermatitis and since using it I haven't had it again.",
@@ -148,9 +181,11 @@ const collected: Testimonial[] = [
     productTranslations: { en: "solid shampoo for dry hair", fr: "shampoing solide pour cheveux secs" },
     stars: 5,
     year: 2025,
+    month: 10,
   },
   {
     id: "roll-on-dores-de-cabeca",
+    productSlugs: ["roll-on-cabeca"],
     quote: "O meu namorado já utilizou e resultou.",
     quoteLang: "pt",
     translations: { en: "My boyfriend has already used it and it worked.", fr: "Mon copain l'a déjà utilisé et ça a marché." },
@@ -161,7 +196,8 @@ const collected: Testimonial[] = [
   },
   {
     id: "roll-on-relax",
-    quote: "tenho gostado muito! Principalmente o roll-on relax é incrível, relaxa mesmo muito, principalmente quando estou com ansiedade e mais nervosa.",
+    productSlugs: ["roll-on-relaxamento"],
+    quote: "Tenho gostado muito! O roll-on relax é incrível, relaxa mesmo muito, principalmente quando estou com ansiedade e mais nervosa.",
     quoteLang: "pt",
     translations: {
       en: "I've been really enjoying it! Especially the relax roll-on, it's amazing, it really relaxes me a lot, especially when I'm anxious and more nervous.",
@@ -170,9 +206,11 @@ const collected: Testimonial[] = [
     product: "roll-on relax",
     stars: 5,
     year: 2025,
+    month: 10,
   },
   {
     id: "roll-on-relax-presente",
+    productSlugs: ["roll-on-relaxamento"],
     quote:
       "Eu comprei convosco um roll-on terapêutico relax, e queria comprar outro, é para uma pessoa muito querida minha que tem muitos problemas com ansiedade e stress, experimentou o meu e adorou.",
     quoteLang: "pt",
@@ -209,6 +247,7 @@ const collected: Testimonial[] = [
   },
   {
     id: "balsamo-e-sabonete",
+    productSlugs: ["sabonete-de-rosto"],
     quote: "Adorei o bálsamo labial e o sabãozinho para a cara. Já recomendei a várias pessoas.",
     quoteLang: "pt",
     translations: {
@@ -257,6 +296,7 @@ const collected: Testimonial[] = [
   },
   {
     id: "desodorizantes-par",
+    productSlugs: ["desodorizante-lavanda-palmarosa","desodorizante-tea-tree-erva-principe"],
     quote: "Adorei os desodorizantes os dois.",
     quoteLang: "pt",
     translations: { en: "I loved both deodorants.", fr: "J'ai adoré les deux déodorants." },
@@ -269,15 +309,18 @@ const collected: Testimonial[] = [
   },
   {
     id: "encomenda-velas-filho",
-    quote: "Já vi a encomenda, adorei tudo, fiquei deslumbrada com tudo e o meu filho ficou encantado com as velas, trabalho excelente.",
+    productSlugs: ["vela-decorada"],
+    quote: "Já vi a encomenda, adorei tudo, fiquei deslumbrada com tudo e o meu filho ficou encantado com as velas. Trabalho excelente.",
     quoteLang: "pt",
     translations: {
       en: "I've seen the order, I loved everything, I was amazed by it all, and my son was delighted with the candles, excellent work.",
       fr: "J'ai vu la commande, j'ai tout adoré, j'étais éblouie par tout et mon fils a été enchanté par les bougies, excellent travail.",
     },
-    product: "velas",
-    productTranslations: { en: "candles", fr: "bougies" },
+    product: "vela decorada",
+    productTranslations: {"en":"decorated candle","fr":"bougie décorée"},
     stars: 5,
+    year: 2025,
+    month: 12,
   },
   {
     id: "vela-caneca-pintada",
@@ -293,6 +336,7 @@ const collected: Testimonial[] = [
   },
   {
     id: "champo-normal-amaciador",
+    productSlugs: ["champos-para-cabelos-normais","amaciador"],
     quote:
       "venho dar feedback no champô e no amaciador, tenho gostado muitoo, o champô faz uma limpeza muito boa, nem sinto a necessidade de passar duas vezes como às vezes sentia antes, e o amaciador deixa o cabelo macio, gostei!",
     quoteLang: "pt",
@@ -321,6 +365,7 @@ const collected: Testimonial[] = [
   },
   {
     id: "champo-oleoso-espuma",
+    productSlugs: ["champo-oleosos"],
     quote: "adorei o champô! Faz muita espuma, cheira muito bem e sentimos mesmo o cabelo lavado! Comprei mais um porque o outro está quase a acabar.",
     quoteLang: "pt",
     translations: {
@@ -333,6 +378,7 @@ const collected: Testimonial[] = [
   },
   {
     id: "champo-oleoso-leve",
+    productSlugs: ["champo-oleosos"],
     quote: "Adorei o shampoo! O cabelo ficou limpo e sem sensação de pesar!",
     quoteLang: "pt",
     translations: {
@@ -345,7 +391,8 @@ const collected: Testimonial[] = [
   },
   {
     id: "amaciador-suave",
-    quote: "finalmente experimentei o amaciador, gostei muito, o meu cabelo ficou super suave e hidratado.",
+    productSlugs: ["amaciador"],
+    quote: "Finalmente experimentei o amaciador, gostei muito o meu cabelo ficou super suave e hidratado",
     quoteLang: "pt",
     translations: {
       en: "I finally tried the conditioner, I liked it a lot, my hair felt super soft and hydrated.",
@@ -354,9 +401,12 @@ const collected: Testimonial[] = [
     product: "amaciador",
     productTranslations: { en: "conditioner", fr: "après-shampoing" },
     stars: 5,
+    year: 2025,
+    month: 10,
   },
   {
     id: "mascara-capilar-inspiracao",
+    productSlugs: ["mascara-150ml"],
     quote: "Em breve já necessito de mais máscara. Adorei!! Adoro uma boa marca autêntica assim como a sua.",
     quoteLang: "pt",
     translations: {
@@ -369,6 +419,7 @@ const collected: Testimonial[] = [
   },
   {
     id: "batom-herpes",
+    productSlugs: ["batom-herpes"],
     quote:
       "O meu pai já tinha colocado um creme e só depois é que colocou o batom, mas disse que no dia seguinte já estava com crosta. Nem deu para notar que tinha alguma coisa. A minha mãe colocou logo e no dia seguinte já estava a sarar. Além disso, disse que também estava a começar a ficar com os lábios gretados e que era um ótimo hidratante.",
     quoteLang: "pt",

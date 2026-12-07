@@ -560,7 +560,22 @@ body:has(main > [data-home-hero]) > footer {
 @media (min-width: 1024px) {
   .adaptive-product-layout { column-gap: 3.5rem; }
 }
+@media (min-width: 1024px) {
+  .adaptive-product-layout .product-gallery-column { display: contents; }
+  .adaptive-product-layout .purchase-layout {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    max-width: none;
+    margin-top: 0;
+  }
+}
 .purchase-layout {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+}
+.purchase-card-slot {
   container: purchase / inline-size;
 }
 .product-purchase-panel {

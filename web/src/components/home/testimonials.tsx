@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { SectionHeader } from "@/components/ui/typography";
 import { Reveal } from "@/components/ui/reveal";
-import { getTestimonialCopy, type Testimonial } from "@/data/testimonials";
+import { getTestimonialDate, getTestimonialCopy, type Testimonial } from "@/data/testimonials";
 import type { ProductLocale } from "@/content/product-locales";
 
 /** Auto-scroll speed, in pixels per second. Slow enough to read a card as it drifts by. */
@@ -184,13 +184,13 @@ export function Testimonials({
                       aria-hidden={copy === 1 || undefined}
                       className="card-brand group flex w-[300px] shrink-0 flex-col gap-3 p-6 transition-shadow hover:z-10 hover:shadow-[0_18px_36px_rgba(49,61,53,0.14)] sm:w-[340px]"
                     >
-                      <Stars count={item.stars} />
+                      {item.stars ? <Stars count={item.stars} /> : null}
                       <p className="line-clamp-[6] font-display text-[1.1rem] leading-snug text-forest group-hover:line-clamp-none">
                         {item.verbatim === false ? copyText.quote : `“${copyText.quote}”`}
                       </p>
                       <div className="mt-auto pt-1 text-[0.82rem] text-ink/70">
                         <p className="lowercase">{copyText.product}</p>
-                        {item.year ? <p className="mt-0.5 text-ink/50">{item.year}</p> : null}
+                        {item.year ? <p className="mt-0.5 text-ink/50">{getTestimonialDate(item, locale)}</p> : null}
                       </div>
                     </li>
                   );

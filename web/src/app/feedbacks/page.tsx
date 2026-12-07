@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/lib/i18n";
 import { testimonials } from "@/data/testimonials";
-import { getTestimonialCopy, type Testimonial } from "@/data/testimonials";
+import { getTestimonialDate, getTestimonialCopy, type Testimonial } from "@/data/testimonials";
 import { Label } from "@/components/ui/typography";
 import { Reveal } from "@/components/ui/reveal";
 import type { ProductLocale } from "@/content/product-locales";
@@ -25,13 +25,13 @@ function TestimonialCard({ item, locale }: { item: Testimonial; locale: ProductL
 
   return (
     <div className="card-brand flex flex-col gap-4 p-6">
-      <Stars count={item.stars} />
+      {item.stars ? <Stars count={item.stars} /> : null}
       <p className="font-display text-[1.1rem] leading-snug text-forest">
         {item.verbatim === false ? copy.quote : `"${copy.quote}"`}
       </p>
       <div className="mt-auto pt-2 text-[0.85rem] text-ink/70">
         <p className="lowercase">{copy.product}</p>
-        {item.year ? <p className="mt-1 text-ink/50">{item.year}</p> : null}
+        {item.year ? <p className="mt-1 text-ink/50">{getTestimonialDate(item, locale)}</p> : null}
       </div>
     </div>
   );

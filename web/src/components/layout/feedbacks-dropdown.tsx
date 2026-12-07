@@ -64,7 +64,7 @@ export function FeedbacksDropdown({ items, locale = "pt" }: FeedbacksDropdownPro
               const copy = getTestimonialCopy(item, locale);
               return (
                 <div key={item.id} className="p-4 hover:bg-ivory/50 transition-colors">
-                  <Stars count={item.stars} />
+                  {item.stars ? <Stars count={item.stars} /> : null}
                   <p className="mt-2 line-clamp-2 text-[0.9rem] leading-snug text-forest">
                     {item.verbatim === false ? copy.quote : `"${copy.quote}"`}
                   </p>

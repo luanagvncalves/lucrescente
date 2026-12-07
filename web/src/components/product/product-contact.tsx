@@ -3,10 +3,12 @@
 import { useId, useRef, useState } from "react";
 import { getDictionary } from "@/lib/i18n";
 import type { ProductLocale } from "@/content/product-locales";
+import { productFeedbackCopy } from "@/content/product-feedback";
 import { Button } from "@/components/ui/button";
 
-export function ProductContact({ productName, orderDetails, locale = "pt", className = "" }: { productName: string; orderDetails?: string; locale?: ProductLocale; className?: string }) {
+export function ProductContact({ productName, orderDetails, locale = "pt", className = "", purpose = "contact" }: { productName: string; orderDetails?: string; locale?: ProductLocale; className?: string; purpose?: "contact" | "feedback" }) {
   const t = getDictionary(locale);
+  const feedback = purpose === "feedback" ? productFeedbackCopy[locale] : null;
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [formData, setFormData] = useState({
@@ -38,6 +40,7 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
           ...formData,
           message: [orderDetails, formData.message].filter(Boolean).join("\n\n"),
           productName,
+          purpose,
         }),
       });
 
@@ -60,7 +63,7 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
   return (
     <>
       <Button type="button" variant="secondary" size="lg" className={className} aria-haspopup="dialog" aria-controls={id} onClick={() => dialog.current?.showModal()}>
-        {t.productInfo.contactButton}
+        {feedback?.action ?? t.productInfo.contactButton}
       </Button>
       <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="m-auto max-h-[85dvh] w-[90vw] max-w-lg overflow-y-auto rounded-3xl border border-moss/30 bg-paper p-0 text-ink shadow-2xl backdrop:bg-forest/55" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
         <section className="p-6 sm:p-8">
@@ -68,7 +71,7 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
             <svg aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-forest" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <h2 id={`${id}-title`} data-wrap-heading className="min-w-0 flex-1 text-h3 text-forest lowercase">{t.productInfo.contactTitle}</h2>
+            <h2 id={`${id}-title`} data-wrap-heading className="min-w-0 flex-1 text-h3 text-forest lowercase">{feedback?.action ?? t.productInfo.contactTitle}</h2>
             <button type="button" aria-label={t.cart.close} className="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-forest transition-colors hover:bg-forest/10" onClick={() => dialog.current?.close()}>
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m6 6 12 12M18 6 6 18" /></svg>
             </button>
@@ -76,17 +79,18 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
 
           {submitted ? (
             <div className="rounded-lg bg-green-50 border border-green-200 p-4">
-              <p className="text-green-800 text-sm">{t.productInfo.contactSuccess}</p>
+              <p className="text-green-800 text-sm">{feedback?.success ?? t.productInfo.contactSuccess}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {feedback ? <p className="text-sm leading-relaxed">{feedback.prompt}</p> : null}
               {orderDetails ? <p className="whitespace-pre-line rounded-2xl bg-forest/5 p-4 text-sm leading-relaxed">{orderDetails}</p> : null}
               {failed ? (
                 <div role="alert" className="rounded-lg bg-red-50 border border-red-200 p-4">
                   <p className="text-red-800 text-sm">
-                    {t.productInfo.contactError}{" "}
-                    <a href={`mailto:${t.brand.email}`} className="underline underline-offset-2">
-                      {t.brand.email}
+                    {feedback?.error ?? t.productInfo.contactError}{" "}
+                    <a href={feedback ? `${t.brand.whatsapp}?text=${encodeURIComponent("Feedback · " + productName + "\n\n" + formData.message)}` : `mailto:${t.brand.email}`} className="underline underline-offset-2">
+                      {feedback?.whatsapp ?? t.brand.email}
                     </a>
                   </p>
                 </div>
@@ -99,10 +103,10 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
                 recognises, so autofill will not put anything in it either.
               */}
               <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
-                <label htmlFor="hp_website">não preencher</label>
+                <label htmlFor={`${id}-hp_website`}>não preencher</label>
                 <input
                   type="text"
-                  id="hp_website"
+                  id={`${id}-hp_website`}
                   name="hp_website"
                   value={formData.hp_website}
                   onChange={handleChange}
@@ -112,12 +116,12 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
               </div>
 
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-forest mb-2">
+                <label htmlFor={`${id}-name`} className="block text-sm font-medium text-forest mb-2">
                   {t.productInfo.contactName}
                 </label>
                 <input
                   type="text"
-                  id="name"
+                  id={`${id}-name`}
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
@@ -128,12 +132,12 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-forest mb-2">
+                <label htmlFor={`${id}-email`} className="block text-sm font-medium text-forest mb-2">
                   {t.productInfo.contactEmail}
                 </label>
                 <input
                   type="email"
-                  id="email"
+                  id={`${id}-email`}
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -144,18 +148,18 @@ export function ProductContact({ productName, orderDetails, locale = "pt", class
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-forest mb-2">
-                  {t.productInfo.contactMessage}
+                <label htmlFor={`${id}-message`} className="block text-sm font-medium text-forest mb-2">
+                  {feedback?.message ?? t.productInfo.contactMessage}
                 </label>
                 <textarea
-                  id="message"
+                  id={`${id}-message`}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   required
                   rows={4}
                   className="w-full px-4 py-2.5 rounded-lg border border-moss/40 bg-white text-ink placeholder:text-ink/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10 resize-none"
-                  placeholder={t.productInfo.contactMessagePlaceholder}
+                  placeholder={feedback?.placeholder ?? t.productInfo.contactMessagePlaceholder}
                 />
               </div>
 

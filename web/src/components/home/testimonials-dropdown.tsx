@@ -50,7 +50,7 @@ export function TestimonialsDropdown({
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
-                        <Stars count={item.stars} />
+                        {item.stars ? <Stars count={item.stars} /> : null}
                         <p className="mt-2 line-clamp-2 text-[1rem] leading-snug text-forest">
                           {item.verbatim === false ? copy.quote : `"${copy.quote}"`}
                         </p>

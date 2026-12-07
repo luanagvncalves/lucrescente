@@ -41,6 +41,11 @@ export function AdaptiveProductLayout({ children }: { children: ReactNode }) {
         element!.dataset.layoutReady = "true";
         return;
       }
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        element!.dataset.purchaseLayout = "wide";
+        element!.dataset.layoutReady = "true";
+        return;
+      }
       const columnScore = measure("column");
       const wideScore = measure("wide");
       element!.dataset.purchaseLayout = wideScore < columnScore ? "wide" : "column";

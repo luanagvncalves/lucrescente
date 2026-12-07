@@ -13,6 +13,7 @@ import { brandSentence } from "@/lib/brand-case";
 import { Label } from "@/components/ui/typography";
 import { Pause } from "@/components/ui/motifs";
 import { ProductImage } from "@/components/ui/product-image";
+import { ProductFeedback } from "@/components/product/product-feedback";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { AdaptiveProductLayout } from "@/components/product/adaptive-product-layout";
 import { RelatedCarousel } from "@/components/product/related-carousel";
@@ -136,7 +137,10 @@ export default async function ProductPage({ params, searchParams }: Params) {
 
           </div>
           <div className="purchase-layout min-w-0">
-            <PurchasePanel product={product} locale={locale} />
+            <div className="purchase-card-slot min-w-0">
+              <PurchasePanel product={product} locale={locale} />
+            </div>
+            <ProductFeedback slug={product.slug} name={copy.name} locale={locale} />
           </div>
         </div>
 

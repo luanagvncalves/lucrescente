@@ -53,6 +53,7 @@ export async function POST(request: NextRequest) {
   const name = clean(body.name, MAX.name);
   const email = clean(body.email, MAX.email);
   const message = clean(body.message, MAX.message);
+  const feedback = body.purpose === "feedback";
   const productName = clean(body.productName, MAX.productName);
 
   // Honeypot: no real visitor can reach this field, so anything in it is a bot.
@@ -90,12 +91,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "o envio de email ainda não está configurado" }, { status: 503 });
   }
 
-  const subject = productName
+  const subject = feedback && productName
+    ? `feedback lucrescente — ${productName} — ${name}`
+    : productName
     ? `site lucrescente — ${productName} — ${name}`
     : `site lucrescente — mensagem de ${name}`;
 
   const text = [
-    "nova mensagem de contacto do site lucrescente",
+    feedback ? "novo feedback de produto do site lucrescente" : "nova mensagem de contacto do site lucrescente",
     "",
     `nome: ${name}`,
     `email: ${email}`,
