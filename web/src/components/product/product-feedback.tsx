@@ -5,18 +5,18 @@ import { ProductContact } from "./product-contact";
 
 export function ProductFeedback({ slug, name, locale }: { slug: string; name: string; locale: ProductLocale }) {
   const copy = productFeedbackCopy[locale];
-  const items = testimonials.filter((item) => item.productSlugs?.includes(slug));
-  const [first, ...others] = [...items].sort((a, b) => Number(Boolean(b.month)) - Number(Boolean(a.month)));
+  const items = testimonials.filter((item) => item.productSlugs.includes(slug));
+  const [first, ...others] = [...items].sort((a, b) => b.year - a.year || b.month - a.month);
 
   function renderFeedback(item: (typeof items)[number]) {
-    const { quote } = getTestimonialCopy(item, locale);
+    const { quote, product } = getTestimonialCopy(item, locale);
     const date = getTestimonialDate(item, locale);
     return (
       <figure key={item.id} className="space-y-2 break-words">
-        <blockquote className="text-[0.95rem] leading-relaxed text-ink/85">
+        <blockquote className="whitespace-pre-line text-[0.95rem] leading-relaxed text-ink/85">
           {item.verbatim === false ? quote : `“${quote}”`}
         </blockquote>
-        {date ? <figcaption className="text-sm text-ink/70">{date}</figcaption> : null}
+        <figcaption className="text-sm text-ink/70">{product} · {date}</figcaption>
       </figure>
     );
   }

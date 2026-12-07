@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { getDictionary } from "@/lib/i18n";
-import { getTestimonialCopy, type Testimonial } from "@/data/testimonials";
+import { getTestimonialCopy, getTestimonialDate, type Testimonial } from "@/data/testimonials";
 import type { ProductLocale } from "@/content/product-locales";
 
 function Stars({ count }: { count: number }) {
@@ -68,13 +68,13 @@ export function FeedbacksDropdown({ items, locale = "pt" }: FeedbacksDropdownPro
                   <p className="mt-2 line-clamp-2 text-[0.9rem] leading-snug text-forest">
                     {item.verbatim === false ? copy.quote : `"${copy.quote}"`}
                   </p>
-                  <p className="mt-2 text-[0.75rem] text-ink/70 lowercase">{copy.product}</p>
+                  <p className="mt-2 text-[0.75rem] text-ink/70 lowercase">{copy.product} · {getTestimonialDate(item, locale)}</p>
                 </div>
               );
             })}
           </div>
           <Link
-            href={locale === "pt" ? "/feedbacks" : `/feedbacks?idioma=${locale}`}
+            href={locale === "pt" ? "/feedbacks?produto=todos#arquivo" : `/feedbacks?produto=todos&idioma=${locale}#arquivo`}
             onClick={() => setIsOpen(false)}
             className="block p-4 text-center border-t border-moss/15 text-[0.9rem] font-medium text-forest hover:bg-ivory/50 transition-colors lowercase"
           >

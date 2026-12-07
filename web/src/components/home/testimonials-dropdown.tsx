@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { SectionHeader } from "@/components/ui/typography";
 import { Reveal } from "@/components/ui/reveal";
-import { getTestimonialCopy, type Testimonial } from "@/data/testimonials";
+import { getTestimonialCopy, getTestimonialDate, type Testimonial } from "@/data/testimonials";
 import type { ProductLocale } from "@/content/product-locales";
 
 function Stars({ count }: { count: number }) {
@@ -54,7 +54,7 @@ export function TestimonialsDropdown({
                         <p className="mt-2 line-clamp-2 text-[1rem] leading-snug text-forest">
                           {item.verbatim === false ? copy.quote : `"${copy.quote}"`}
                         </p>
-                        <p className="mt-2 text-[0.82rem] text-ink/70 lowercase">{copy.product}</p>
+                        <p className="mt-2 text-[0.82rem] text-ink/70 lowercase">{copy.product} · {getTestimonialDate(item, locale)}</p>
                       </div>
                       <span className={`mt-1 text-forest transition-transform ${isOpen ? "rotate-180" : ""}`}>
                         ▼
