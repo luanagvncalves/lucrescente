@@ -36,7 +36,7 @@ export function ProductExtraInfo({ product, locale = "pt" }: { product: Product;
   const query = locale === "pt" ? "" : `?idioma=${locale}`;
 
   const topic = topics[locale];
-  const claims: { label: string; anchor?: FaqAnchor; suitable?: boolean }[] = [];
+  const claims: { label: string; anchor?: FaqAnchor; suitable?: boolean; mark?: "!" }[] = [];
 
   if (product.is_deodorant) {
     // all three are answered by the same question, which is the one that says
@@ -63,12 +63,19 @@ export function ProductExtraInfo({ product, locale = "pt" }: { product: Product;
     }
   }
 
-  if (!claims.length) return null;
+  if (product.ingredients.some(({ slug }) => slug === "alcool-96")) {
+    claims.push({ label: t.products.flammable, mark: "!" });
+  }
 
   return (
     <ul className="mt-6 flex flex-wrap gap-2">
-      {claims.map(({ label, anchor, suitable }) => {
-        const content = suitable === undefined ? label : (
+      {claims.map(({ label, anchor, suitable, mark }) => {
+        const content = mark ? (
+          <>
+            <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full border border-current leading-none">{mark}</span>
+            {label}
+          </>
+        ) : suitable === undefined ? label : (
           <>
             <span aria-hidden="true" className="shrink-0 text-base leading-none">{suitable ? "✓" : "✕"}</span>
             <span><span className="sr-only">{suitable ? topic.suitable : t.products.notRecommendedFor} </span>{label}</span>

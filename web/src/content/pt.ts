@@ -312,7 +312,7 @@ export const pt = {
           },
           {
             q: "tenho a pele e/ou o couro cabeludo muito sensíveis e reativos. há alguma coisa a que deva prestar atenção?",
-            a: "vários produtos levam óleos essenciais, que podem irritar ou causar reação alérgica em peles mais sensíveis, e os desodorizantes (em particular) levam bicarbonato de sódio, que nalgumas peles pode irritar ligeiramente as axilas, sobretudo depois de uma depilação recente. assinalamos isto em cada produto, por baixo dos ingredientes. na dúvida, experimenta primeiro numa zona pequena da pele e fala connosco: podemos adaptar a fórmula às tuas necessidades e ao teu corpo.",
+            a: "os desodorizantes levam bicarbonato de sódio, que nalgumas peles pode irritar ligeiramente as axilas, sobretudo depois de uma depilação recente. assinalamos isso nas fichas dos desodorizantes. na dúvida, experimenta primeiro numa zona pequena da pele e fala connosco: podemos adaptar a fórmula às tuas necessidades e ao teu corpo.",
           },
           {
             q: "que produtos posso usar diretamente na pele?",

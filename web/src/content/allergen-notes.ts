@@ -7,13 +7,7 @@ import type { ProductLocale } from "./product-locales";
  * opposite direction from the medical-claim risk flagged elsewhere
  * (see the Lucrescente project memory) — so it's safe to be direct here.
  */
-const GENERIC_ESSENTIAL_OIL_NOTE: Record<ProductLocale, string> = {
-  pt: "este produto contém óleos essenciais, que podem causar irritação ou reações alérgicas em peles mais sensíveis.",
-  en: "this product contains essential oils, which can cause irritation or allergic reactions on more sensitive skin.",
-  fr: "ce produit contient des huiles essentielles, qui peuvent provoquer une irritation ou une réaction allergique sur les peaux plus sensibles.",
-};
-
-/** Specific ingredient-slug callouts, beyond the generic essential-oil note. */
+/** Specific ingredient-slug callouts, shown on product pages. */
 const INGREDIENT_NOTES: Record<string, Record<ProductLocale, string>> = {
   "bicarbonato-de-sodio": {
     pt: "contém bicarbonato de sódio, que nalgumas peles pode causar irritação na zona das axilas, especialmente depois de depilação recente.",
@@ -65,9 +59,6 @@ export function getAllergenNote(ingredientSlugs: string[], locale: ProductLocale
   const notes: string[] = [];
   const productNote = productSlug ? PRODUCT_NOTES[productSlug]?.[locale] : undefined;
   if (productNote) notes.push(productNote);
-  if (productSlug !== "inalador" && ingredientSlugs.some((s) => s.startsWith("oleo-essencial-de-"))) {
-    notes.push(GENERIC_ESSENTIAL_OIL_NOTE[locale]);
-  }
   for (const slug of ingredientSlugs) {
     const note = INGREDIENT_NOTES[slug]?.[locale];
     if (note) notes.push(note);

@@ -156,12 +156,6 @@ export default async function ProductPage({ params, searchParams }: Params) {
                 {t.products.noIngredientsListed}
               </p>
             )}
-            {isFlammable ? (
-              <p className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-sage px-4 py-2 text-sm font-medium text-white">
-                <span aria-hidden="true" className="grid size-5 place-items-center rounded-full border border-current leading-none">!</span>
-                {t.products.flammable}
-              </p>
-            ) : null}
             {allergenNote ? (
               <p className="mt-4 rounded-2xl bg-clay/10 px-4 py-3 text-[0.88rem] leading-relaxed text-ink/85">
                 {allergenNote}
