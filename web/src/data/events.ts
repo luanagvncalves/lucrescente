@@ -12,11 +12,29 @@ export const eventOrders = [
   },
   {
     slug: "prenda-de-grupo",
-    photos: ["20251220_145853", "20251220_150227", "20251220_150615", "20251220_150624", "20251220_150635"],
+    photos: ["ano-novo-capa", "20251220_145853", "20251220_150227", "20251220_150615", "20251220_150624", "20251220_150635"],
     copy: {
-      pt: { title: "prenda de grupo", intro: "um conjunto de presentes com uma intenção em comum e detalhes diferentes.", description: "nesta encomenda, as velas foram reunidas para uma prenda de grupo. flores secas, conchas e laços de várias cores dão a cada uma a sua própria combinação, mantendo uma apresentação em conjunto.", details: "conta-nos a ocasião, a data, quantas pessoas vão receber a prenda e as tuas ideias para as cores ou a mensagem. falamos contigo sobre as opções, as quantidades e os detalhes da encomenda.", alt: "velas decoradas com flores secas, conchas e laços coloridos para uma prenda de grupo" },
-      en: { title: "group gift", intro: "a collection of gifts with a shared intention and individual details.", description: "these candles were brought together for a group gift. dried flowers, shells and colourful ribbons give each candle its own combination within a coordinated collection.", details: "tell us the occasion, date, number of recipients and your ideas for colours or a message. we will discuss the options, quantities and order details with you.", alt: "candles decorated with dried flowers, shells and colourful ribbons for a group gift" },
-      fr: { title: "cadeau de groupe", intro: "un ensemble de cadeaux avec une intention commune et des détails différents.", description: "ces bougies ont été réunies pour un cadeau de groupe. fleurs séchées, coquillages et rubans colorés donnent à chacune sa propre combinaison dans un ensemble coordonné.", details: "raconte-nous l’occasion, la date, le nombre de destinataires et tes idées de couleurs ou de message. nous discuterons des options, des quantités et des détails de la commande avec toi.", alt: "bougies décorées de fleurs séchées, coquillages et rubans colorés pour un cadeau de groupe" },
+      pt: { title: "ano novo", intro: "um conjunto de presentes com uma intenção em comum e detalhes diferentes.", description: "nesta encomenda, as velas foram reunidas para celebrar o ano novo. flores secas, conchas e laços de várias cores dão a cada uma a sua própria combinação, mantendo uma apresentação em conjunto.", details: "conta-nos a ocasião, a data, quantas pessoas vão receber a prenda e as tuas ideias para as cores ou a mensagem. falamos contigo sobre as opções, as quantidades e os detalhes da encomenda.", alt: "velas decoradas com flores secas, conchas e laços coloridos para celebrar o ano novo" },
+      en: { title: "new year", intro: "a collection of gifts with a shared intention and individual details.", description: "these candles were brought together to celebrate the new year. dried flowers, shells and colourful ribbons give each candle its own combination within a coordinated collection.", details: "tell us the occasion, date, number of recipients and your ideas for colours or a message. we will discuss the options, quantities and order details with you.", alt: "candles decorated with dried flowers, shells and colourful ribbons to celebrate the new year" },
+      fr: { title: "nouvel an", intro: "un ensemble de cadeaux avec une intention commune et des détails différents.", description: "ces bougies ont été réunies pour fêter le nouvel an. fleurs séchées, coquillages et rubans colorés donnent à chacune sa propre combinaison dans un ensemble coordonné.", details: "raconte-nous l’occasion, la date, le nombre de destinataires et tes idées de couleurs ou de message. nous discuterons des options, des quantités et des détails de la commande avec toi.", alt: "bougies décorées de fleurs séchées, coquillages et rubans colorés pour fêter le nouvel an" },
+    },
+  },
+  {
+    slug: "lembrancas-final-ano-letivo",
+    photos: ["20250624_154147", "20250624_154424", "20250624_154537", "20250624_154752", "20250624_154911", "20250624_155241", "20250624_155325", "20250624_160107", "20250624_153832"],
+    copy: {
+      pt: { title: "lembranças", intro: "velas feitas para assinalar o final do ano letivo.", description: "as fotografias mostram o conjunto de velas preparado para oferecer no fim das aulas.", details: "se queres oferecer lembranças no final do ano letivo, diz-nos a data, a quantidade e como gostarias de apresentar as velas.", alt: "velas feitas como lembranças de final de ano letivo" },
+      en: { title: "keepsakes", intro: "candles made to mark the end of the school year.", description: "the photographs show the set of candles prepared as gifts for the end of the school year.", details: "if you’d like to give end-of-year keepsakes, tell us the date, quantity and how you’d like the candles presented.", alt: "candles made as end-of-school-year keepsakes" },
+      fr: { title: "souvenirs", intro: "des bougies pour marquer la fin de l’année scolaire.", description: "les photographies montrent l’ensemble de bougies préparé pour être offert à la fin des cours.", details: "si tu souhaites offrir des souvenirs de fin d’année scolaire, indique-nous la date, la quantité et la présentation que tu aimerais.", alt: "bougies réalisées comme souvenirs de fin d’année scolaire" },
+    },
+  },
+  {
+    slug: "lembrancas",
+    photos: ["20240405_120516", "20240405_115543", "20240405_120510"],
+    copy: {
+      pt: { title: "lembranças", intro: "velas feitas para oferecer como lembrança.", description: "vê os detalhes deste conjunto nas três fotografias da galeria.", details: "conta-nos a ocasião, quantas lembranças precisas e como gostarias de as apresentar.", alt: "conjunto de velas preparado para oferecer como lembrança" },
+      en: { title: "keepsakes", intro: "candles made to give as keepsakes.", description: "see the details of this set in the gallery’s three photographs.", details: "tell us the occasion, how many keepsakes you need and how you’d like them presented.", alt: "set of candles prepared as keepsakes" },
+      fr: { title: "souvenirs", intro: "des bougies à offrir en souvenir.", description: "découvre les détails de cet ensemble dans les trois photographies de la galerie.", details: "indique-nous l’occasion, le nombre de souvenirs souhaité et la présentation que tu aimerais.", alt: "ensemble de bougies préparé pour être offert en souvenir" },
     },
   },
 ] as const;
