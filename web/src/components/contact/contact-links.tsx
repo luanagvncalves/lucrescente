@@ -4,7 +4,7 @@ import type { ProductLocale } from "@/content/product-locales";
 type Props = {
   tone?: "light" | "dark";
   layout?: "pills" | "list";
-  /** Use the homepage button labels ("Chamada · Mensagem normal · Mensagem WhatsApp · Email"). */
+  /** Use the homepage button labels ("Chamada · Mensagem WhatsApp · Email"). */
   labels?: "home" | "short";
   locale?: ProductLocale;
 };
@@ -13,24 +13,16 @@ type ContactItem = { person: string; display: string; href: string; external?: b
 type ContactGroup = { key: string; label: string; icon: React.ReactNode; items: ContactItem[] };
 
 /**
- * How to reach the brand: WhatsApp on its own, and the rest — call, SMS, email
+ * How to reach the brand: WhatsApp on its own, and the rest — call and email
  * — folded behind "outros métodos".
  *
- * All four used to sit open side by side, which meant fourteen phone numbers
- * and addresses on the page at once, in the footer of every page. WhatsApp is
- * how people actually write, so it is the one left showing.
- *
- * A `<details>` rather than something scripted, so the other methods are in the
+ * * A `<details>` rather than something scripted, so the other methods are in the
  * markup from the first paint: they stay findable with ctrl+F, they print, and
  * they open without JavaScript.
  */
 export function ContactLinks({ tone = "light", layout = "pills", labels = "short", locale = "pt" }: Props) {
   const t = getDictionary(locale);
-  const label = (key: "call" | "sms" | "whatsapp" | "email") => (labels === "home" ? t.home.contactButtons[key] : t.contact[key]);
-
-  const lucieDigits = t.brand.luciePhonePTTel.replace("tel:", "");
-  const lucieSms = `sms:${lucieDigits}`;
-  const lucieWhatsapp = `https://wa.me/${lucieDigits.replace("+", "")}`;
+  const label = (key: "call" | "whatsapp" | "email") => (labels === "home" ? t.home.contactButtons[key] : t.contact[key]);
 
   const groups: ContactGroup[] = [
     {
@@ -38,19 +30,7 @@ export function ContactLinks({ tone = "light", layout = "pills", labels = "short
       label: label("call"),
       icon: <PhoneIcon />,
       items: [
-        { person: "lucie", display: t.brand.luciePhonePTDisplay, href: t.brand.luciePhonePTTel },
         { person: "lucie", display: t.brand.luciePhoneCHDisplay, href: t.brand.luciePhoneCHTel },
-        { person: "luana", display: t.brand.phoneDisplay, href: t.brand.phoneTel },
-      ],
-    },
-    {
-      key: "sms",
-      label: label("sms"),
-      icon: <SmsIcon />,
-      items: [
-        { person: "lucie", display: t.brand.luciePhonePTDisplay, href: lucieSms },
-        { person: "lucie (CH)", display: t.brand.luciePhoneCHDisplay, href: t.brand.luciePhoneCHTel.replace("tel:", "sms:") },
-        { person: "luana", display: t.brand.phoneDisplay, href: t.brand.sms },
       ],
     },
     {
@@ -58,7 +38,7 @@ export function ContactLinks({ tone = "light", layout = "pills", labels = "short
       label: label("whatsapp"),
       icon: <WhatsappIcon />,
       items: [
-        { person: "lucie", display: t.brand.luciePhonePTDisplay, href: lucieWhatsapp, external: true },
+        { person: "lucie", display: t.brand.luciePhonePTDisplay, href: t.brand.lucieWhatsappPT, external: true },
         { person: "lucie (CH)", display: t.brand.luciePhoneCHDisplay, href: `https://wa.me/${t.brand.luciePhoneCHTel.replace("tel:+", "")}`, external: true },
         { person: "luana", display: t.brand.phoneDisplay, href: t.brand.whatsapp, external: true },
       ],
@@ -173,13 +153,6 @@ function PhoneIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
       <path {...stroke} d="M5.5 4h3l1.6 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.6v3a2 2 0 0 1-2 2A16 16 0 0 1 3.5 6a2 2 0 0 1 2-2Z" />
-    </svg>
-  );
-}
-function SmsIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path {...stroke} d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5v-8Z" />
     </svg>
   );
 }

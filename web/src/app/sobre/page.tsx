@@ -57,12 +57,6 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
                 </a>
               </p>
               <p>
-                <a href={d.brand.luciePhonePTTel} className="inline-flex min-h-11 items-center hover:underline underline-offset-4">
-                  {d.brand.luciePhonePTDisplay}
-                </a>
-                <span className="text-ink/60"> (PT)</span>
-              </p>
-              <p>
                 <a href={d.brand.luciePhoneCHTel} className="inline-flex min-h-11 items-center hover:underline underline-offset-4">
                   {d.brand.luciePhoneCHDisplay}
                 </a>
@@ -81,11 +75,6 @@ export default async function AboutPage({ searchParams }: { searchParams: Promis
                 <p>
                   <a href={`mailto:${d.brand.email}`} className="inline-flex min-h-11 items-center hover:underline underline-offset-4">
                     {d.brand.email}
-                  </a>
-                </p>
-                <p>
-                  <a href={d.brand.phoneTel} className="inline-flex min-h-11 items-center hover:underline underline-offset-4">
-                    {d.brand.phoneDisplay}
                   </a>
                 </p>
               </div>

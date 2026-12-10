@@ -63,15 +63,15 @@ export function Header() {
       </a>
       {/* blur lives on the bar, not on <header>: backdrop-filter would make the header the containing block for the fixed mobile menu */}
       <div className="relative z-10 border-b border-moss/15 bg-ivory/92 backdrop-blur-sm">
-        <nav aria-label={t.nav.mainNav} className="container-brand flex h-[72px] items-center justify-between gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-5 xl:gap-8">
-          <div className="hidden items-center justify-end gap-3 lg:flex xl:gap-6">
+        <nav aria-label={t.nav.mainNav} className="mx-auto flex h-[72px] w-full items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4 lg:px-8 xl:px-[4vw]">
+          <div className="hidden items-center gap-4 lg:flex xl:gap-8">
             {links.slice(0, 3).map(renderNavLink)}
           </div>
-          <Link href={`/${query}`} className="flex items-center gap-3 whitespace-nowrap" aria-label={t.nav.homeLink}>
-            <Image src="/brand/logo.png" alt="" width={44} height={44} className="size-11 shrink-0 rounded-full" priority />
-            <span className="font-display text-[1.9rem] leading-none text-forest lg:text-[2.15rem]">lucrescente</span>
+          <Link href={`/${query}`} className="flex items-center gap-2 whitespace-nowrap sm:gap-3" aria-label={t.nav.homeLink}>
+            <Image src="/brand/logo.png" alt="" width={64} height={64} className="size-11 min-[360px]:size-12 lg:size-14 xl:size-16 shrink-0 rounded-full" priority />
+            <span className="font-display text-[1.75rem] leading-none min-[360px]:text-[1.95rem] text-forest sm:text-[2.25rem] lg:text-[2.55rem] xl:text-[3rem]">lucrescente</span>
           </Link>
-          <div className="flex items-center gap-1 xl:gap-4">
+          <div className="flex items-center justify-end gap-1 lg:gap-2 xl:gap-5">
             <div className="hidden items-center gap-2 whitespace-nowrap lg:flex xl:gap-5">
               {links.slice(3).map(renderNavLink)}
             </div>
@@ -83,11 +83,10 @@ export function Header() {
             <button
               type="button"
               onClick={open}
-              className="relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 lg:max-xl:px-2 font-ui text-[0.95rem] font-medium lowercase text-forest hover:bg-forest/5"
+              className="relative flex size-11 shrink-0 items-center justify-center rounded-full text-forest hover:bg-forest/5"
               aria-label={`${t.nav.cart}, ${t.cart.itemsCount(count)}`}
             >
               <BasketIcon />
-              <span className="hidden sm:inline lg:max-xl:sr-only">{t.nav.cart}</span>
               {hydrated && count > 0 ? (
                 <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1 text-[0.7rem] font-medium text-white">
                   {count}
@@ -167,7 +166,7 @@ export function Header() {
 
 function BasketIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M4 9h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M8.5 9V7.5a3.5 3.5 0 0 1 7 0V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
