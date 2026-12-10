@@ -1,5 +1,5 @@
 import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, t as pt } from "@/lib/i18n";
 import type { ProductLocale } from "@/content/product-locales";
 import { Label } from "@/components/ui/typography";
 import { Crescent, Pause } from "@/components/ui/motifs";
