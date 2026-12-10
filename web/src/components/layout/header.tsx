@@ -64,7 +64,7 @@ export function Header() {
       {/* blur lives on the bar, not on <header>: backdrop-filter would make the header the containing block for the fixed mobile menu */}
       <div className="relative z-10 border-b border-moss/15 bg-ivory/92 backdrop-blur-sm">
         <nav aria-label={t.nav.mainNav} className="mx-auto flex h-[72px] w-full items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4 lg:px-8 xl:px-[4vw]">
-          <div className="hidden items-center gap-4 lg:flex xl:gap-8 xl:pl-[8.75rem]">
+          <div className="hidden items-center gap-4 lg:flex xl:gap-8 xl:pl-[9.5rem]">
             {links.slice(0, 3).map(renderNavLink)}
           </div>
           <Link href={`/${query}`} className="flex items-center gap-2 whitespace-nowrap sm:gap-3" aria-label={t.nav.homeLink}>
@@ -75,7 +75,7 @@ export function Header() {
             <div className="hidden items-center gap-2 whitespace-nowrap lg:flex xl:gap-5">
               {links.slice(3).map(renderNavLink)}
             </div>
-            <div className="hidden gap-1 border-l border-moss/15 pl-2 lg:flex xl:w-14 xl:justify-between xl:gap-1 xl:pl-2">
+            <div className="hidden gap-1 border-l border-moss/15 pl-[7px] lg:flex xl:w-[4.25rem] xl:justify-between xl:gap-1 xl:pl-[19px]">
               <LanguageButton locale="pt" isMobile={false} />
               <LanguageButton locale="en" isMobile={false} />
               <LanguageButton locale="fr" isMobile={false} />
