@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { localeFromSearch, searchAlternates, searchUrl } from "@/lib/seo";
 
 /**
  * Password wall for /admin.
@@ -17,7 +18,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * pages refuse to load at all: an admin area that silently opens to everyone
  * because an environment variable is missing is worse than one that is down.
  */
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/", "/admin/:path*"] };
 
 const CHALLENGE = { "WWW-Authenticate": 'Basic realm="lucrescente", charset="UTF-8"' };
 
@@ -38,6 +39,17 @@ function sameSecret(a: string, b: string): boolean {
 }
 
 export function middleware(req: NextRequest) {
+  if (req.nextUrl.pathname === "/") {
+    const locale = localeFromSearch(req.nextUrl.searchParams.get("idioma"));
+    const canonical = `<${searchUrl("/", locale)}>; rel="canonical"`;
+    const alternates = Object.entries(searchAlternates("/")).map(
+      ([language, url]) => `<${url}>; rel="alternate"; hreflang="${language}"`,
+    );
+    const response = NextResponse.next();
+    response.headers.append("Link", [canonical, ...alternates].join(", "));
+    return response;
+  }
+
   const expected = process.env.ADMIN_PASSWORD;
   if (!expected) {
     return new NextResponse("a área de encomendas ainda não tem palavra-passe definida.", {
