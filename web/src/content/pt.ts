@@ -310,13 +310,13 @@ export const pt = {
           },
           {
             q: "tenho a pele e/ou o couro cabeludo muito sensíveis e reativos. há alguma coisa a que deva prestar atenção?",
-            a: "os desodorizantes levam bicarbonato de sódio, que nalgumas peles pode irritar ligeiramente as axilas, sobretudo depois de uma depilação recente. assinalamos isso nas fichas dos desodorizantes. na dúvida, experimenta primeiro numa zona pequena da pele e fala connosco: podemos adaptar a fórmula às tuas necessidades e ao teu corpo.",
+            a: "vários produtos levam óleos essenciais, que podem irritar ou causar reação alérgica em peles mais sensíveis, e os desodorizantes (em particular) levam bicarbonato de sódio, que nalgumas peles pode irritar ligeiramente as axilas, sobretudo depois de uma depilação recente. na dúvida, experimenta primeiro numa zona pequena da pele e fala connosco: podemos adaptar a fórmula às tuas necessidades e ao teu corpo.",
           },
           {
             q: "que produtos posso usar diretamente na pele?",
             a: "quase todos: as velas (menos as coloridas, que levam pigmento), os champôs, os ambientadores, os bálsamos labiais, os desodorizantes, os roll-ons, os sabonetes e o spray relaxante. os champôs sólidos servem também de sabonete, porque não levam químicos agressivos, e a cera de soja das velas é hidratante, por isso também pode ir à pele. escolhemos os ingredientes a pensar nisso, mas a pele é tua e és tu quem a conhece melhor: se for sensível, experimenta primeiro numa zona pequena.",
           },
-          {"q":"posso usar os produtos lucrescente na minha criança?","a":"podes usar o champô sólido para crianças, porque foi formulado com ingredientes neutros e delicados que respeitam o ph da pele mais sensível. como não têm óleos essenciais na sua composição, podes utilizar o champô tanto no cabelo como na pele da tua criança. o hidrolato de camomila romana torna este champô indicado para bebés.\n\nantes de usar outro produto lucrescente, aconselhamos a consultar a ficha informativa onde indicamos a idade mínima aconselhada. se for a primeira vez que utilizas o produto, aconselhamos também a testar, em primeiro lugar, numa pequena área da pele. contacta-nos se tiveres alguma dúvida."},
+          {"q":"posso usar os produtos lucrescente na minha criança?","a":"podes usar o champô sólido para crianças, porque foi formulado com ingredientes neutros e delicados que respeitam o pH da pele mais sensível. como não têm óleos essenciais na sua composição, podes utilizar o champô tanto no cabelo como na pele da tua criança. o hidrolato de camomila romana torna este champô indicado para bebés.\n\nantes de usar outro produto lucrescente, aconselhamos a consultar a ficha informativa onde indicamos a idade mínima aconselhada. se for a primeira vez que utilizas o produto, aconselhamos também a testar, em primeiro lugar, numa pequena área da pele. contacta-nos se tiveres alguma dúvida."},
         ],
       },
       {
