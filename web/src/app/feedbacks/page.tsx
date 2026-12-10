@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
 import { getDictionary } from "@/lib/i18n";
 import { products } from "@/data/catalog";
 import { getTestimonialCopy, getTestimonialDate, testimonials, type Testimonial } from "@/data/testimonials";
@@ -6,10 +6,11 @@ import { getProductCopy, type ProductLocale } from "@/content/product-locales";
 import { FeedbackFilter } from "./feedback-filter";
 import { Label } from "@/components/ui/typography";
 
-export const metadata: Metadata = {
-  title: "feedbacks",
-  robots: { index: true },
-};
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const d = getDictionary(locale);
+  return searchMetadata("/feedbacks", locale, d.home.testimonialsTitle, d.home.testimonialsSubtitle);
+}
 
 const archiveTitle = { pt: "todos os feedbacks", en: "all feedback", fr: "tous les avis" };
 

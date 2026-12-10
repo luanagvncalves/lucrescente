@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { t } from "@/lib/i18n";
+import { siteUrl } from "@/lib/seo";
 import { CartProvider } from "@/lib/cart-store";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -23,8 +24,6 @@ const dmSans = DM_Sans({
   weight: ["400", "500"],
   display: "swap",
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

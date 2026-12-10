@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n";
 import { getIngredientBySlug, getIngredients, getProductsForIngredient } from "@/lib/catalog";
 import { getIngredientCategoryName, getIngredientCopy } from "@/content/ingredient-locales";
-import { brandCase } from "@/lib/brand-case";
+import { searchLocale, searchMetadata } from "@/lib/seo";
 import { getProductCopy, type ProductLocale } from "@/content/product-locales";
 import { ProductImage } from "@/components/ui/product-image";
 import { alphabetical } from "@/lib/alphabetical";
@@ -16,14 +16,17 @@ export async function generateStaticParams() {
   const list = await getIngredients();
   return list.map((i) => ({ slug: i.slug }));
 }
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { slug } = await params;
-  const i = await getIngredientBySlug(slug);
-  if (!i) return {};
-  const name = brandCase(i.name);
-  const origin = ingredientIdentity[slug]?.origin.pt ?? "país de produção por confirmar";
-  return { title: name, description: origin, alternates: { canonical: `/ingredientes/${i.slug}` }, openGraph: { title: `${name} · lucrescente`, description: origin } };
+export async function generateMetadata(props: Params): Promise<Metadata> {
+  const { slug } = await props.params;
+  const locale = await searchLocale(props);
+  const ingredient = await getIngredientBySlug(slug);
+  if (!ingredient) return {};
+  const copy = getIngredientCopy(slug, locale, ingredient);
+  const description = copy.origin?.split(/(?<=\.)\s/)[0]
+    || getIngredientCategoryName(ingredient.category, locale, ingredient.category);
+  return searchMetadata(`/ingredientes/${ingredient.slug}`, locale, copy.name, description);
 }
+
 export default async function IngredientPage({ params, searchParams }: Params) {
   const { slug } = await params;
   const { idioma } = await searchParams;

@@ -1,3 +1,4 @@
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/lib/i18n";
@@ -29,6 +30,18 @@ export const revalidate = 60;
  */
 const cabazAlt =
   "cabaz de palha com um sabonete embrulhado, um frasco e uma esponja de crochet, sobre tecido floral rosa e azul";
+
+const homeSearchTitles = {
+  pt: "higiene, beleza e bem-estar feitos à mão",
+  en: "handmade personal care, beauty and wellness",
+  fr: "soins, beauté et bien-être faits à la main",
+};
+
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const d = getDictionary(locale);
+  return searchMetadata("/", locale, homeSearchTitles[locale], d.home.shortAbout);
+}
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ idioma?: string }> }) {
   const { idioma } = await searchParams;

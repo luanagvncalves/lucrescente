@@ -1,17 +1,15 @@
-import type { Metadata } from "next";
-import { getDictionary, t as pt } from "@/lib/i18n";
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
+import { getDictionary } from "@/lib/i18n";
 import type { ProductLocale } from "@/content/product-locales";
 import { Label } from "@/components/ui/typography";
 import { Crescent, Pause } from "@/components/ui/motifs";
 import { ContactLinks } from "@/components/contact/contact-links";
 
-// Metadata is built once per route, before the query string is known, so the
-// tab title and the search-result snippet stay in Portuguese.
-export const metadata: Metadata = {
-  title: pt.returns.label,
-  description: pt.returns.intro,
-  alternates: { canonical: "/devolucoes" },
-};
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const d = getDictionary(locale);
+  return searchMetadata("/devolucoes", locale, d.returns.label, d.returns.intro);
+}
 
 export default async function ReturnsPage({ searchParams }: { searchParams: Promise<{ idioma?: string }> }) {
   const { idioma } = await searchParams;

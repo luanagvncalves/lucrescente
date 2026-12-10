@@ -45,7 +45,7 @@ export function ProductImage({ image, alternateImage, ratio = "portrait", sizes 
   }
   return (
     <div className={`relative bg-paper ${shape} ${className}`}>
-      <Image src={image.path} alt={getImageAlt(image.alt, locale)} fill sizes={sizes} priority={priority} loading={priority ? undefined : loading} className="object-cover" />
+      <Image src={image.path} alt={getImageAlt(image.alt, locale) || fallbackLabel || ""} fill sizes={sizes} priority={priority} loading={priority ? undefined : loading} className="object-cover" />
       {alternateImage ? (
         <Image
           src={alternateImage.path}

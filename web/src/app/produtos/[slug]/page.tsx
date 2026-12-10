@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { searchLocale, searchMetadata, searchUrl } from "@/lib/seo";
+import { getImageAlt } from "@/content/image-alt-locales";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n";
@@ -29,22 +31,19 @@ export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { slug } = await params;
-  const p = await getProductBySlug(slug);
-  if (!p) return {};
-  const description = p.why_it_works ? brandSentence(p.why_it_works.split(/(?<=\.)\s/)[0]) : `${p.name} · ${p.category.name} · lucrescente`;
-  return {
-    title: p.name,
-    description,
-    alternates: { canonical: `/produtos/${p.slug}` },
-    openGraph: {
-      title: `${p.name} · lucrescente`,
-      description,
-      type: "website",
-      images: p.images[0] ? [{ url: p.images[0].path, alt: p.images[0].alt }] : undefined,
-    },
-  };
+export async function generateMetadata(props: Params): Promise<Metadata> {
+  const { slug } = await props.params;
+  const locale = await searchLocale(props);
+  const product = await getProductBySlug(slug);
+  if (!product) return {};
+  const copy = getProductCopy(product.slug, locale, { name: product.name, whyItWorks: product.why_it_works ?? undefined });
+  const description = copy.whyItWorks
+    ? brandSentence(copy.whyItWorks.split(/(?<=\.)\s/)[0])
+    : `${copy.name} · ${getCategoryName(product.category.slug, locale, product.category.name)}`;
+  const image = product.images[0];
+  return searchMetadata(`/produtos/${product.slug}`, locale, copy.name, description,
+    image ? { url: image.path, alt: getImageAlt(image.alt, locale) || copy.name } : undefined,
+  );
 }
 
 export default async function ProductPage({ params, searchParams }: Params) {
@@ -69,14 +68,15 @@ export default async function ProductPage({ params, searchParams }: Params) {
   const all = await getProducts();
   const related = alphabetical(all.filter((p) => p.slug !== product.slug), (p) => getProductCopy(p.slug, locale, { name: p.name }).name, locale).slice(0, 12);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const productUrl = searchUrl(`/produtos/${product.slug}`, locale);
   // Product schema with real prices only. On-request products get no offer.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
-    description: product.why_it_works ? brandSentence(product.why_it_works) : undefined,
-    image: product.images.map((i) => `${siteUrl}${i.path}`),
+    name: copy.name,
+    description: whyItWorks ?? undefined,
+    url: productUrl,
+    image: product.images.map((i) => searchUrl(i.path)),
     brand: { "@type": "Brand", name: "lucrescente" },
     category: product.category.name,
     ...(avail.kind !== "on-request"
@@ -89,7 +89,7 @@ export default async function ProductPage({ params, searchParams }: Params) {
               priceCurrency: "EUR",
               price: ((v.price_cents as number) / 100).toFixed(2),
               availability: v.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-              url: `${siteUrl}/produtos/${product.slug}`,
+              url: productUrl,
             })),
         }
       : {}),
@@ -97,7 +97,7 @@ export default async function ProductPage({ params, searchParams }: Params) {
 
   return (
     <article className="container-brand pt-8 md:pt-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label={t.nav.breadcrumb} className="text-[0.85rem] text-ink/70">
         <Link href={`/produtos${query}`} className="inline-flex min-h-11 items-center hover:underline underline-offset-4">
           {t.nav.products}

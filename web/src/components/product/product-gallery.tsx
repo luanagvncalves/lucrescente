@@ -58,7 +58,7 @@ export function ProductGallery({ images, name, locale = "pt" }: { images: Img[];
           <Image
             key={img.path}
             src={img.path}
-            alt={getImageAlt(img.alt, locale)}
+            alt={getImageAlt(img.alt, locale) || name}
             fill
             priority={i === 0}
             loading="eager"

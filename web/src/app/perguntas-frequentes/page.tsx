@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { getDictionary, t as pt } from "@/lib/i18n";
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
+import { getDictionary } from "@/lib/i18n";
 import type { ProductLocale } from "@/content/product-locales";
 import { Label } from "@/components/ui/typography";
 import { Crescent, Pause } from "@/components/ui/motifs";
@@ -8,13 +8,11 @@ import { FaqOpenTarget } from "@/components/faq/faq-open-target";
 import { Reveal } from "@/components/ui/reveal";
 import { faqAnchorId } from "@/content/faq-anchors";
 
-// Metadata is built once per route, before the query string is known, so the
-// tab title and the search-result snippet stay in Portuguese.
-export const metadata: Metadata = {
-  title: pt.faq.label,
-  description: pt.faq.intro,
-  alternates: { canonical: "/perguntas-frequentes" },
-};
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const d = getDictionary(locale);
+  return searchMetadata("/perguntas-frequentes", locale, d.faq.label, d.faq.intro);
+}
 
 export default async function FaqPage({ searchParams }: { searchParams: Promise<{ idioma?: string }> }) {
   const { idioma } = await searchParams;

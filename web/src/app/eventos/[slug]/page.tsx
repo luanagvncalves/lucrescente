@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { searchLocale, searchMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eventOrders, eventPageCopy } from "@/data/events";
@@ -9,13 +10,16 @@ import { getDictionary } from "@/lib/i18n";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ idioma?: string }> };
 export function generateStaticParams() { return eventOrders.map(({ slug }) => ({ slug })); }
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const { idioma } = await searchParams;
-  const locale = idioma === "en" || idioma === "fr" ? idioma : "pt";
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { slug } = await props.params;
+  const locale = await searchLocale(props);
   const event = eventOrders.find(order => order.slug === slug);
   if (!event) return {};
-  return { title: event.copy[locale].title, description: event.copy[locale].intro, alternates: { canonical: `/eventos/${slug}` } };
+  const copy = event.copy[locale];
+  return searchMetadata(`/eventos/${slug}`, locale, copy.title, copy.intro, {
+    url: `/images/eventos/${event.photos[0]}.jpg`,
+    alt: copy.alt,
+  });
 }
 
 export default async function EventOrderPage({ params, searchParams }: Props) {

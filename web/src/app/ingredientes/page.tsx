@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
 import { Suspense } from "react";
-import { t, getDictionary } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n";
 import { getIngredients } from "@/lib/catalog";
 import { getIngredientCategoryName, getIngredientCopy } from "@/content/ingredient-locales";
 import type { ProductLocale } from "@/content/product-locales";
@@ -9,11 +9,11 @@ import { IngredientIndex } from "@/components/ingredient/ingredient-index";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: t.ingredients.title,
-  description: t.ingredients.subtitle,
-  alternates: { canonical: "/ingredientes" },
-};
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const d = getDictionary(locale);
+  return searchMetadata("/ingredientes", locale, d.ingredients.title, d.ingredients.subtitle);
+}
 
 export default async function IngredientsPage({ searchParams }: { searchParams: Promise<{ idioma?: string }> }) {
   const { idioma } = await searchParams;

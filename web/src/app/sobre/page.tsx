@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
 import Link from "next/link";
-import { getDictionary, t } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n";
 import type { ProductLocale } from "@/content/product-locales";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { aboutAlternatePhoto, editorial } from "@/data/editorial";
@@ -8,11 +8,11 @@ import { Label } from "@/components/ui/typography";
 import { Pause, Spiral } from "@/components/ui/motifs";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
-  title: t.nav.about,
-  description: t.about.intro,
-  alternates: { canonical: "/sobre" },
-};
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const d = getDictionary(locale);
+  return searchMetadata("/sobre", locale, d.nav.about, d.about.intro);
+}
 
 export default async function AboutPage({ searchParams }: { searchParams: Promise<{ idioma?: string }> }) {
   const { idioma } = await searchParams;

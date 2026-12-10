@@ -1,9 +1,13 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
 import { eventOrders, eventPageCopy } from "@/data/events";
 
-export const metadata: Metadata = { title: "eventos", alternates: { canonical: "/eventos" } };
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const copy = eventPageCopy[locale];
+  return searchMetadata("/eventos", locale, copy.title, copy.intro);
+}
 
 export default async function EventsPage({ searchParams }: { searchParams: Promise<{ idioma?: string }> }) {
   const { idioma } = await searchParams;

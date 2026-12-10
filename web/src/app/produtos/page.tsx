@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import { searchLocale, searchMetadata, type SearchParams } from "@/lib/seo";
 import { Suspense } from "react";
-import { getDictionary, t } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n";
 import { getCategories, getProducts } from "@/lib/catalog";
 import type { ProductLocale } from "@/content/product-locales";
 import { SectionHeader, H1 } from "@/components/ui/typography";
@@ -8,11 +8,11 @@ import { Catalogue } from "@/components/product/catalogue";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: t.products.title,
-  description: t.home.productsSubtitle,
-  alternates: { canonical: "/produtos" },
-};
+export async function generateMetadata(props: SearchParams) {
+  const locale = await searchLocale(props);
+  const d = getDictionary(locale);
+  return searchMetadata("/produtos", locale, d.products.title, d.home.productsSubtitle);
+}
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ idioma?: string }> }) {
   const { idioma } = await searchParams;

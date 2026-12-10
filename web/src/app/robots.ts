@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
+import { searchUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/checkout/", "/encomenda/"] }],
-    sitemap: `${base}/sitemap.xml`,
+    sitemap: searchUrl("/sitemap.xml"),
   };
 }
