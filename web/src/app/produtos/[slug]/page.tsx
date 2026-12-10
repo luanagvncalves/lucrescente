@@ -6,7 +6,6 @@ import { getProductBySlug, getProducts } from "@/lib/catalog";
 import { getProductCopy, type ProductLocale } from "@/content/product-locales";
 import { getCategoryName } from "@/content/category-locales";
 import { getIngredientName } from "@/content/ingredient-locales";
-import { getAllergenNote } from "@/content/allergen-notes";
 import { SCENT_INGREDIENT_SLUGS, isScentProduct } from "@/content/scent-choices";
 import { productAvailability } from "@/lib/types";
 import { brandSentence } from "@/lib/brand-case";
@@ -65,11 +64,6 @@ export default async function ProductPage({ params, searchParams }: Params) {
   // so the oils are chosen in the purchase panel rather than listed here
   const scentProduct = isScentProduct(product.slug);
   const shownIngredients = alphabetical(scentProduct ? product.ingredients.filter((i) => !SCENT_INGREDIENT_SLUGS.has(i.slug)) : product.ingredients, (i) => getIngredientName(i.slug, locale, i.name), locale);
-  // with a scent picker the cautions are not listed oil by oil (the product holds whichever oils
-  // are chosen); the one about cinnamon appears in the picker itself, when it is chosen
-  const ingredientSlugs = product.ingredients.map((ingredient) => ingredient.slug);
-  const isFlammable = ingredientSlugs.includes("alcool-96");
-  const allergenNote = isFlammable ? null : getAllergenNote(scentProduct ? [] : ingredientSlugs, locale, product.slug);
 
   // Keep the carousel in the same translated alphabetical order as the catalogue.
   const all = await getProducts();
@@ -156,11 +150,6 @@ export default async function ProductPage({ params, searchParams }: Params) {
                 {t.products.noIngredientsListed}
               </p>
             )}
-            {allergenNote ? (
-              <p className="mt-4 rounded-2xl bg-clay/10 px-4 py-3 text-[0.88rem] leading-relaxed text-ink/85">
-                {allergenNote}
-              </p>
-            ) : null}
           </section>
 
           {/* the extra claims sit straight under the ingredients, above the price */}

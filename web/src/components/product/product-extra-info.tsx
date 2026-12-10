@@ -50,7 +50,9 @@ export function ProductExtraInfo({ product, locale = "pt" }: { product: Product;
   // every product can be adapted to what someone needs, not only the deodorants
   claims.push({ label: t.productInfo.customisable, anchor: "produto-personalizado" });
 
-  if (product.category.slug !== "champos" && isSkinSafe(product.slug, product.category.slug)) {
+  if (product.slug === "vela-colorida") {
+    claims.push({ label: topic.skin, anchor: "usar-na-pele", suitable: false });
+  } else if (product.category.slug !== "champos" && isSkinSafe(product.slug, product.category.slug)) {
     // one answer for every product now: the shampoos' own question, about
     // doubling as a body wash, was folded into it
     claims.push({ label: topic.skin, anchor: "usar-na-pele", suitable: true });

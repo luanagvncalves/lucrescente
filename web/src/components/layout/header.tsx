@@ -24,9 +24,9 @@ export function Header() {
   // is reachable from any page without scrolling to the bottom — it answers
   // what people ask before they buy, including how returns work.
   const links = [
-    { href: "/ingredientes", label: t.nav.ingredients },
     { href: "/produtos", label: t.nav.products },
     { href: "/eventos", label: locale === "en" ? "events" : locale === "fr" ? "événements" : "eventos" },
+    { href: "/ingredientes", label: t.nav.ingredients },
     { href: "/sobre", label: t.nav.about },
     { href: "/perguntas-frequentes", label: t.faq.label },
   ];
@@ -64,18 +64,18 @@ export function Header() {
       {/* blur lives on the bar, not on <header>: backdrop-filter would make the header the containing block for the fixed mobile menu */}
       <div className="relative z-10 border-b border-moss/15 bg-ivory/92 backdrop-blur-sm">
         <nav aria-label={t.nav.mainNav} className="mx-auto flex h-[72px] w-full items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4 lg:px-8 xl:px-[4vw]">
-          <div className="hidden items-center gap-4 lg:flex xl:gap-8">
+          <div className="hidden items-center gap-4 lg:flex xl:gap-8 xl:pl-[8.75rem]">
             {links.slice(0, 3).map(renderNavLink)}
           </div>
           <Link href={`/${query}`} className="flex items-center gap-2 whitespace-nowrap sm:gap-3" aria-label={t.nav.homeLink}>
-            <Image src="/brand/logo.png" alt="" width={64} height={64} className="size-11 min-[360px]:size-12 lg:size-14 xl:size-16 shrink-0 rounded-full" priority />
+            <Image src="/brand/logo.png" alt="" width={52} height={52} className="size-10 xl:size-12 shrink-0 rounded-full" priority />
             <span className="font-display text-[1.75rem] leading-none min-[360px]:text-[1.95rem] text-forest sm:text-[2.25rem] lg:text-[2.55rem] xl:text-[3rem]">lucrescente</span>
           </Link>
           <div className="flex items-center justify-end gap-1 lg:gap-2 xl:gap-5">
             <div className="hidden items-center gap-2 whitespace-nowrap lg:flex xl:gap-5">
               {links.slice(3).map(renderNavLink)}
             </div>
-            <div className="hidden gap-1 border-l border-moss/15 pl-2 lg:flex xl:gap-2 xl:pl-4">
+            <div className="hidden gap-1 border-l border-moss/15 pl-2 lg:flex xl:w-14 xl:justify-between xl:gap-1 xl:pl-2">
               <LanguageButton locale="pt" isMobile={false} />
               <LanguageButton locale="en" isMobile={false} />
               <LanguageButton locale="fr" isMobile={false} />

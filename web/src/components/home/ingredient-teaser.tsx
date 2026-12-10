@@ -16,14 +16,14 @@ const OIL_CATEGORIES = ["Óleos Vegetais", "Óleos Essenciais"];
  */
 export function IngredientTeaserGrid({ items, locale = "pt" }: { items: Ingredient[]; locale?: ProductLocale }) {
   return (
-    <ul className="mt-10 grid grid-cols-1 items-start gap-3 min-[360px]:grid-cols-2 md:grid-cols-4">
+    <ul className="mt-10 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:grid-cols-4">
       {alphabetical(items, (i) => getIngredientName(i.slug, locale, i.name), locale).map((i, index) => (
         // the delay restarts at the top of each row of four, so the second row
         // arrives in the same rhythm as the first
         <Reveal as="li" key={i.slug} delay={(index % 4) * 0.08}>
           <Link
             href={`/ingredientes/${i.slug}${locale === "pt" ? "" : `?idioma=${locale}`}`}
-            className="card-brand block p-4 xl:p-5 [overflow-wrap:anywhere] transition-transform duration-200 hover:-translate-y-0.5"
+            className="card-brand flex h-full flex-col p-5 [overflow-wrap:anywhere] transition-transform duration-200 hover:-translate-y-0.5"
           >
             {!OIL_CATEGORIES.includes(i.category) ? <p className="label-brand text-violet">{getIngredientCategoryName(i.category, locale, i.category)}</p> : null}
             {(() => {
@@ -41,7 +41,7 @@ export function IngredientTeaserGrid({ items, locale = "pt" }: { items: Ingredie
                   </p>
                   {i.scientific_name ? <p className="mt-1 text-[0.85rem] italic text-ink/70">{i.scientific_name}</p> : null}
                   {copy.origin ? (
-                    <p className="mt-3 text-[0.85rem] leading-relaxed text-ink/75">{copy.origin}</p>
+                    <p className="mt-3 line-clamp-4 text-[0.85rem] leading-relaxed text-ink/75">{copy.origin}</p>
                   ) : null}
                 </>
               );

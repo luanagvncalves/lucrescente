@@ -1,10 +1,6 @@
 /**
  * Which products the brand says may go straight onto skin.
  *
- * This lives beside `allergen-notes.ts` rather than in the main dictionary for
- * the same reason that file does: it is a per-product fact, not a UI string,
- * and the list changes as the catalogue does.
- *
  * The wording that went with it now lives in the FAQ instead — "que produtos
  * posso usar diretamente na pele?" — which is where the product page's box
  * sends people. Keep that answer's list and this one in step.
