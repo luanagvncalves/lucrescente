@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getIngredients, getProducts } from "@/lib/catalog";
 import { searchLocales, searchUrl } from "@/lib/seo";
-import { eventOrders } from "@/data/events";
+import { eventOrders, keepsakesEvent } from "@/data/events";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, ingredients] = await Promise.all([getProducts(), getIngredients()]);
@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/feedbacks",
     "/perguntas-frequentes",
     "/devolucoes",
+    `/eventos/${keepsakesEvent.slug}`,
     ...eventOrders.map(({ slug }) => `/eventos/${slug}`),
     ...products.map(({ slug }) => `/produtos/${slug}`),
     ...ingredients.map(({ slug }) => `/ingredientes/${slug}`),

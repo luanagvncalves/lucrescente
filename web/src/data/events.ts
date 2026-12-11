@@ -19,22 +19,25 @@ export const eventOrders = [
       fr: { title: "nouvel an", intro: "un ensemble de cadeaux avec une intention commune et des détails différents.", description: "ces bougies ont été réunies pour fêter le nouvel an. fleurs séchées, coquillages et rubans colorés donnent à chacune sa propre combinaison dans un ensemble coordonné.", details: "raconte-nous l’occasion, la date, le nombre de destinataires et tes idées de couleurs ou de message. nous discuterons des options, des quantités et des détails de la commande avec toi.", alt: "bougies décorées de fleurs séchées, coquillages et rubans colorés pour fêter le nouvel an" },
     },
   },
+] as const;
+
+export const keepsakeOrders = [
   {
-    slug: "lembrancas-final-ano-letivo",
+    slug: "final-ano-letivo",
     photos: ["20250624_154147", "20250624_154424", "20250624_154537", "20250624_154752", "20250624_154911", "20250624_155241", "20250624_155325", "20250624_160107", "20250624_153832"],
     copy: {
-      pt: { title: "lembranças", intro: "velas feitas para assinalar o final do ano letivo.", description: "as fotografias mostram o conjunto de velas preparado para oferecer no fim das aulas.", details: "se queres oferecer lembranças no final do ano letivo, diz-nos a data, a quantidade e como gostarias de apresentar as velas.", alt: "velas feitas como lembranças de final de ano letivo" },
-      en: { title: "keepsakes", intro: "candles made to mark the end of the school year.", description: "the photographs show the set of candles prepared as gifts for the end of the school year.", details: "if you’d like to give end-of-year keepsakes, tell us the date, quantity and how you’d like the candles presented.", alt: "candles made as end-of-school-year keepsakes" },
-      fr: { title: "souvenirs", intro: "des bougies pour marquer la fin de l’année scolaire.", description: "les photographies montrent l’ensemble de bougies préparé pour être offert à la fin des cours.", details: "si tu souhaites offrir des souvenirs de fin d’année scolaire, indique-nous la date, la quantité et la présentation que tu aimerais.", alt: "bougies réalisées comme souvenirs de fin d’année scolaire" },
+      pt: { title: "final do ano letivo", intro: "velas feitas para assinalar o final do ano letivo.", description: "as fotografias mostram o conjunto de velas preparado para oferecer no fim das aulas.", details: "se queres oferecer lembranças no final do ano letivo, diz-nos a data, a quantidade e como gostarias de apresentar as velas.", alt: "velas feitas como lembranças de final de ano letivo" },
+      en: { title: "end of the school year", intro: "candles made to mark the end of the school year.", description: "the photographs show the set of candles prepared as gifts for the end of the school year.", details: "if you’d like to give end-of-year keepsakes, tell us the date, quantity and how you’d like the candles presented.", alt: "candles made as end-of-school-year keepsakes" },
+      fr: { title: "fin de l’année scolaire", intro: "des bougies pour marquer la fin de l’année scolaire.", description: "les photographies montrent l’ensemble de bougies préparé pour être offert à la fin des cours.", details: "si tu souhaites offrir des souvenirs de fin d’année scolaire, indique-nous la date, la quantité et la présentation que tu aimerais.", alt: "bougies réalisées comme souvenirs de fin d’année scolaire" },
     },
   },
   {
-    slug: "lembrancas",
+    slug: "abril-2024",
     photos: ["20240405_120516", "20240405_115543", "20240405_120510"],
     copy: {
-      pt: { title: "lembranças", intro: "velas feitas para oferecer como lembrança.", description: "vê os detalhes deste conjunto nas três fotografias da galeria.", details: "conta-nos a ocasião, quantas lembranças precisas e como gostarias de as apresentar.", alt: "conjunto de velas preparado para oferecer como lembrança" },
-      en: { title: "keepsakes", intro: "candles made to give as keepsakes.", description: "see the details of this set in the gallery’s three photographs.", details: "tell us the occasion, how many keepsakes you need and how you’d like them presented.", alt: "set of candles prepared as keepsakes" },
-      fr: { title: "souvenirs", intro: "des bougies à offrir en souvenir.", description: "découvre les détails de cet ensemble dans les trois photographies de la galerie.", details: "indique-nous l’occasion, le nombre de souvenirs souhaité et la présentation que tu aimerais.", alt: "ensemble de bougies préparé pour être offert en souvenir" },
+      pt: { title: "abril de 2024", intro: "velas feitas para oferecer como lembrança.", description: "vê os detalhes deste conjunto nas três fotografias da galeria.", details: "conta-nos a ocasião, quantas lembranças precisas e como gostarias de as apresentar.", alt: "conjunto de velas preparado para oferecer como lembrança" },
+      en: { title: "April 2024", intro: "candles made to give as keepsakes.", description: "see the details of this set in the gallery’s three photographs.", details: "tell us the occasion, how many keepsakes you need and how you’d like them presented.", alt: "set of candles prepared as keepsakes" },
+      fr: { title: "avril 2024", intro: "des bougies à offrir en souvenir.", description: "découvre les détails de cet ensemble dans les trois photographies de la galerie.", details: "indique-nous l’occasion, le nombre de souvenirs souhaité et la présentation que tu aimerais.", alt: "ensemble de bougies préparé pour être offert en souvenir" },
     },
   },
 ] as const;
@@ -43,4 +46,14 @@ export const eventPageCopy: Record<ProductLocale, { title: string; intro: string
   pt: { title: "eventos", intro: "encomendas maiores para aniversários, batizados, crismas e lembranças. criamos os teus presentes e detalhes para celebrar em conjunto.", detail: "escolhe uma ocasião para veres as fotografias e saberes mais sobre a encomenda.", back: "voltar aos eventos", plan: "vamos preparar a tua encomenda?" },
   en: { title: "events", intro: "larger orders for birthdays, baptisms, confirmations and keepsakes. gifts and details made to celebrate together.", detail: "choose an occasion to see the photographs and learn more about the order.", back: "back to events", plan: "shall we plan your order?" },
   fr: { title: "événements", intro: "commandes en quantité pour anniversaires, baptêmes, confirmations et souvenirs. des cadeaux et des détails pour célébrer ensemble.", detail: "choisis une occasion pour voir les photographies et découvrir la commande.", back: "retour aux événements", plan: "préparons ta commande ?" },
+};
+
+export const keepsakesEvent = {
+  slug: "lembrancas",
+  photo: keepsakeOrders[0].photos[0],
+  copy: {
+    pt: { title: "lembranças", intro: "escolhe um conjunto para ver as fotografias.", alt: keepsakeOrders[0].copy.pt.alt },
+    en: { title: "keepsakes", intro: "choose a set to see its photographs.", alt: keepsakeOrders[0].copy.en.alt },
+    fr: { title: "souvenirs", intro: "choisis un ensemble pour voir ses photographies.", alt: keepsakeOrders[0].copy.fr.alt },
+  },
 };
