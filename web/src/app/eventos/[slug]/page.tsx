@@ -67,7 +67,7 @@ export default async function EventOrderPage({ params, searchParams }: Props) {
                       className="pointer-events-none object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
                     />
                   </div>
-                  <span className="flex flex-1 items-center justify-center bg-white p-3 text-center font-display text-lg leading-tight text-forest">{option.title}</span>
+                  <span className="flex flex-1 items-center justify-center bg-white p-3 text-center font-display text-lg leading-tight text-black">{option.title}</span>
                 </Link>
               </li>
             );
