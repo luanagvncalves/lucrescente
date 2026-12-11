@@ -55,7 +55,7 @@ export default async function EventOrderPage({ params, searchParams }: Props) {
               <li key={order.slug} className="min-w-0">
                 <Link
                   href={`/eventos/${order.slug}${query}`}
-                  className="card-brand group flex h-full flex-col overflow-hidden"
+                  className="card-brand group flex h-full flex-col overflow-hidden bg-white"
                 >
                   <div className="relative aspect-square">
                     <Image src={`/images/eventos/${order.photos[0]}.jpg`} alt={option.alt} fill sizes="(min-width:768px) 320px, 50vw" className="object-cover" />
@@ -67,7 +67,7 @@ export default async function EventOrderPage({ params, searchParams }: Props) {
                       className="pointer-events-none object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
                     />
                   </div>
-                  <span className="flex flex-1 items-center justify-center bg-forest p-3 text-center font-display text-lg leading-tight text-white">{option.title}</span>
+                  <span className="flex flex-1 items-center justify-center bg-white p-3 text-center font-display text-lg leading-tight text-forest">{option.title}</span>
                 </Link>
               </li>
             );
