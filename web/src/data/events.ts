@@ -23,7 +23,8 @@ export const eventOrders = [
 
 export const keepsakeOrders = [
   {
-    slug: "final-ano-letivo",
+    slug: "lembrancas-final-ano-letivo",
+    selection: "final-ano-letivo",
     photos: ["20250624_154147", "20250624_154424", "20250624_154537", "20250624_154752", "20250624_154911", "20250624_155241", "20250624_155325", "20250624_160107", "20250624_153832"],
     copy: {
       pt: { title: "final do ano letivo", intro: "velas feitas para assinalar o final do ano letivo.", description: "as fotografias mostram o conjunto de velas preparado para oferecer no fim das aulas.", details: "se queres oferecer lembranças no final do ano letivo, diz-nos a data, a quantidade e como gostarias de apresentar as velas.", alt: "velas feitas como lembranças de final de ano letivo" },
@@ -32,7 +33,8 @@ export const keepsakeOrders = [
     },
   },
   {
-    slug: "abril-2024",
+    slug: "lembrancas-abril-2024",
+    selection: "abril-2024",
     photos: ["20240405_120516", "20240405_115543", "20240405_120510"],
     copy: {
       pt: { title: "abril de 2024", intro: "velas feitas para oferecer como lembrança.", description: "vê os detalhes deste conjunto nas três fotografias da galeria.", details: "conta-nos a ocasião, quantas lembranças precisas e como gostarias de as apresentar.", alt: "conjunto de velas preparado para oferecer como lembrança" },
@@ -42,10 +44,10 @@ export const keepsakeOrders = [
   },
 ] as const;
 
-export const eventPageCopy: Record<ProductLocale, { title: string; intro: string; detail: string; back: string; plan: string }> = {
-  pt: { title: "eventos", intro: "encomendas maiores para aniversários, batizados, crismas e lembranças. criamos os teus presentes e detalhes para celebrar em conjunto.", detail: "escolhe uma ocasião para veres as fotografias e saberes mais sobre a encomenda.", back: "voltar aos eventos", plan: "vamos preparar a tua encomenda?" },
-  en: { title: "events", intro: "larger orders for birthdays, baptisms, confirmations and keepsakes. gifts and details made to celebrate together.", detail: "choose an occasion to see the photographs and learn more about the order.", back: "back to events", plan: "shall we plan your order?" },
-  fr: { title: "événements", intro: "commandes en quantité pour anniversaires, baptêmes, confirmations et souvenirs. des cadeaux et des détails pour célébrer ensemble.", detail: "choisis une occasion pour voir les photographies et découvrir la commande.", back: "retour aux événements", plan: "préparons ta commande ?" },
+export const eventPageCopy: Record<ProductLocale, { title: string; intro: string; detail: string; back: string; backToKeepsakes: string; plan: string }> = {
+  pt: { title: "eventos", intro: "encomendas maiores para aniversários, batizados, crismas e lembranças. criamos os teus presentes e detalhes para celebrar em conjunto.", detail: "escolhe uma ocasião para veres as fotografias e saberes mais sobre a encomenda.", back: "voltar aos eventos", backToKeepsakes: "voltar às lembranças", plan: "vamos preparar a tua encomenda?" },
+  en: { title: "events", intro: "larger orders for birthdays, baptisms, confirmations and keepsakes. gifts and details made to celebrate together.", detail: "choose an occasion to see the photographs and learn more about the order.", back: "back to events", backToKeepsakes: "back to keepsakes", plan: "shall we plan your order?" },
+  fr: { title: "événements", intro: "commandes en quantité pour anniversaires, baptêmes, confirmations et souvenirs. des cadeaux et des détails pour célébrer ensemble.", detail: "choisis une occasion pour voir les photographies et découvrir la commande.", back: "retour aux événements", backToKeepsakes: "retour aux souvenirs", plan: "préparons ta commande ?" },
 };
 
 export const keepsakesEvent = {
