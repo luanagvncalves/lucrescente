@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   */
   async redirects() {
     return [
+      { source: "/eventos/lembrancas-final-ano-letivo", destination: "/eventos/lembrancas-ano-letivo", permanent: true },
       { source: "/cuidados", destination: "/perguntas-frequentes", permanent: true },
       // the two lip balms were renamed; the old addresses may be bookmarked or linked from outside
       { source: "/produtos/batom-tijolo", destination: "/produtos/batom-hidratante-com-cor", permanent: true },

@@ -23,7 +23,7 @@ export const eventOrders = [
 
 export const keepsakeOrders = [
   {
-    slug: "lembrancas-final-ano-letivo",
+    slug: "lembrancas-ano-letivo",
     selection: "final-ano-letivo",
     photos: ["20250624_154147", "20250624_154424", "20250624_154537", "20250624_154752", "20250624_154911", "20250624_155241", "20250624_155325", "20250624_160107", "20250624_153832"],
     copy: {
